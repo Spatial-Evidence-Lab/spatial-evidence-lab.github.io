@@ -1497,8 +1497,8 @@
     transition: transform .25s ease;
 }
 
-.featured-research-card:hover .featured-research-image-link img,
-.featured-research-card:focus-within .featured-research-image-link img {
+.featured-research-card:hover a.featured-research-image-link img,
+.featured-research-card:focus-within a.featured-research-image-link img {
     transform: scale(1.025);
 }
 

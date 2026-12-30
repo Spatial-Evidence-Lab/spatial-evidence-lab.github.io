@@ -44,7 +44,8 @@
         { key: "geographicLevel", label: "Geographic level", type: "array" },
         { key: "status", label: "Status", source: "statusDefinitions", type: "array" }
     ];
-    const featuredIds = ["SEL-001", "SEL-002", "SEL-004"];
+    const availableProjectIds = new Set(["SEL-001", "SEL-002"]);
+    const featuredIds = ["SEL-001", "SEL-002"];
 
     const escapeHTML = value => String(value ?? "")
         .replace(/&/g, "&amp;").replace(/</g, "&lt;")
@@ -108,11 +109,15 @@
 
     const createProjectCard = (project, featured = false) => {
         const article = document.createElement("article");
+        const available = availableProjectIds.has(project.id) && Boolean(project.url);
         article.className = featured ? "project-card project-card--featured" : "project-card";
+        if (!available) article.classList.add("project-card--unavailable");
         article.dataset.projectId = project.id || "";
         const image = project.image || "";
+        const wrapper = available ? "a" : "div";
+        const href = available ? ` href="${escapeHTML(project.url)}"` : "";
         article.innerHTML = `
-            <a class="project-card-link" href="${escapeHTML(project.url || "#")}">
+            <${wrapper} class="project-card-link"${href}>
                 ${image ? `<div class="project-card-image-wrap"><img class="project-card-image" src="${escapeHTML(image)}" alt="" loading="lazy"></div>` : ""}
                 <div class="project-card-body">
                     <div class="project-card-meta-top">
@@ -124,10 +129,10 @@
                     ${project.summary ? `<p class="project-card-description">${escapeHTML(project.summary)}</p>` : ""}
                     <div class="project-card-bottom">
                         <span class="project-card-location">${escapeHTML(locationName(project))}</span>
-                        <span class="project-card-link-label">View project <span aria-hidden="true">→</span></span>
+                        <span class="project-card-link-label">${available ? 'View project <span aria-hidden="true">→</span>' : "Under construction"}</span>
                     </div>
                 </div>
-            </a>`;
+            </${wrapper}>`;
         return article;
     };
 

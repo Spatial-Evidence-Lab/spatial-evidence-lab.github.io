@@ -312,6 +312,27 @@
     margin-top: 0;
 }
 
+.data-download-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 42px;
+}
+
+.data-download-grid ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.data-download-grid li a {
+    margin-top: 14px;
+}
+
+@media (max-width: 700px) {
+    .data-download-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* =========================================================
    03 · DOCUMENTATION
 ========================================================= */
