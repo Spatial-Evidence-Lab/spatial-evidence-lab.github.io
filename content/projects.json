@@ -50,7 +50,7 @@
     "url": "/projects/sel-001-ireland-quality-of-life/",
     "outputs": {
       "report": true,
-      "maps": false,
+      "maps": true,
       "tables": true,
       "data": false
     },

@@ -1,0 +1,217 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Small Area Quality of Life Index – Republic of Ireland</title>
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pmtiles@4.5.0/dist/pmtiles.js"></script>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:14px Inter,system-ui,sans-serif;background:#10192c;color:#fff;display:grid;grid-template:56px minmax(0,1fr)/var(--l,280px) 1fr var(--r,360px)}
+body.nl{--l:0px}body.nr{--r:0px}.nl #left,.nr #info{display:none}
+header{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:0 12px}h1{font-size:19px;margin:0;flex:1}
+button,select,input{font:inherit;color:#fff;background:#10192c;border:1px solid #4a5670;border-radius:6px;padding:8px 10px;min-height:38px}button{cursor:pointer}
+aside{background:#1d283c;overflow:auto;padding:0 14px 14px}#left{grid-column:1}main{grid-column:2;position:relative;min-height:0}#info{grid-column:3}#map{height:100%}
+.top{position:sticky;top:0;background:#1d283c;z-index:3;padding:12px 0 8px;border-bottom:1px solid #4a5670}select,#find,input[type=range]{width:100%;margin:4px 0}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#9aa8c0;margin:18px 0 8px}
+details{border-left:4px solid var(--c,#4a5670);border-radius:6px;padding:8px;margin:8px 0;background:#10192c}summary{cursor:pointer;padding:3px 0}
+.ind{display:block;width:100%;border:0;text-align:left;color:#b8c4da}.ind.on{font-weight:700;color:#fff;background:#2b4470}.ind.on:after{content:" ● mapped";color:#ffd23f;font-size:11px}
+.sc{float:right;font-weight:700}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 90px 38px 54px;gap:6px;align-items:center;padding:5px 0;text-align:right}.row>:first-child{text-align:left}
+.bar{height:9px;background:#2d3a52;position:relative}.bar b,.bar s{position:absolute;left:0;top:0;height:100%}.bar s{width:2px;height:15px;top:-3px;background:#ffd23f}
+.up{color:#4ade80}.dn{color:#f87171}.m{color:#9aa8c0;font-size:12px}.big{font-size:52px;font-weight:800;line-height:1.1}h2{font-size:24px;margin:14px 0 4px}
+.tabs{display:flex;gap:4px;margin:14px 0 6px}.tabs button{flex:1}.on{background:#2b4470}
+#q{position:absolute;top:10px;left:10px;width:260px;z-index:2}#legend{position:absolute;bottom:24px;left:10px;background:#1d283c;padding:12px 14px;border-radius:8px;border:1px solid #4a5670}
+i{display:inline-block;width:22px;height:12px;margin-right:8px;font-style:normal}dialog{background:#1d283c;color:#fff;max-width:560px}
+@media(max-width:900px){body{--l:230px;--r:280px}}
+.info{min-height:0;padding:0 5px;border:0;background:none;color:#9ec5ff}.desc{font-size:12px;color:#c5d0e6;background:#10192c;padding:8px;border-radius:6px;text-align:left}
+#info>.top{margin:0 -2px;box-shadow:0 8px 8px -8px #000}#info .big{font-size:40px}#info h2{margin:8px 0 0;font-size:21px}
+.dual{position:relative;height:28px}.dual input{position:absolute;left:0;top:4px;margin:0;padding:0;border:0;background:none;pointer-events:none;appearance:none;min-height:20px}
+.dual:before{content:"";position:absolute;left:0;right:0;top:12px;height:4px;background:#4a5670}
+.dual input::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:#4a97c9;border:2px solid #fff;pointer-events:auto;cursor:pointer}
+.dual input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#4a97c9;border:2px solid #fff;pointer-events:auto}
+.grip{position:absolute;top:0;bottom:0;width:7px;cursor:col-resize;z-index:4;touch-action:none}.grip:hover{background:#4a97c988}
+#legend{cursor:move;touch-action:none;z-index:2;max-height:90%;overflow:auto}
+.float{position:fixed;top:70px;width:320px;height:70vh;resize:both;z-index:6;border:1px solid #4a97c9;border-radius:8px;box-shadow:0 8px 24px #0008}
+#left.float{left:20px}#info.float{right:20px}.drag{display:none;cursor:move;touch-action:none;padding:6px 0;color:#9aa8c0}.float .drag{display:block}
+body.fl,body.nl{--l:0px!important}body.fr,body.nr{--r:0px!important}.fl #gl,.fr #gr,.nl #gl,.nr #gr{display:none}
+</style></head><body>
+<header><button onclick="tog('nl')" title="Show or hide controls">☰</button><h1>Small Area Quality of Life Index – Republic of Ireland <small class="m">Census 2022 Small Areas</small></h1><span style="color:#ffd23f"></span><button onclick="meth.showModal()">Methodology</button><button onclick="about.showModal()">About</button><button id="share">Share</button><button onclick="tog('nr')" title="Show or hide details">ⓘ</button></header>
+<aside id="left"><div class="top"><label>Colour map by <span title="Darker means a higher score (0–100, higher is better). Pobal uses deprivation to affluence classes.">ⓘ</span><select id="field"></select></label>
+<label>Filter by score range <span title="Keeps areas scoring between the two handles. Add to combine several filters.">ⓘ</span><select id="fsel"><option value="">No filter</option></select></label>
+<div class="dual"><input type="range" id="lo" min="0" max="100" value="0" aria-label="Lowest score"><input type="range" id="cut" min="0" max="100" value="40" aria-label="Highest score"></div><div class="m">Scores <b id="cv">0–40</b> · <span id="count"></span></div><button id="add">Add filter</button> <button id="clr">Clear filters</button> <button id="reset" title="Restore the starting view and layout">Reset all</button><div id="chips" class="m"></div></div>
+<h3>Domains &amp; Indicators</h3><input id="find" placeholder="Find an indicator"><button id="all">Expand all</button><div class="m" style="text-align:right;margin-top:8px">Selected area score (0–100)</div><div id="domains"></div><p id="status" class="m">Loading tiles…</p></aside>
+<main><div id="map"></div><input id="q" placeholder="Search a place, then press Enter"><div id="legend" title="Drag to move"></div><div class="grip" id="gl" style="left:0"></div><div class="grip" id="gr" style="right:0"></div></main>
+<aside id="info"><h2>Area details</h2><p>Select an area on the map.</p></aside><dialog id="meth"></dialog><dialog id="about"><h3>Author</h3><p>José Freire</p><p>Spatial Evidence Lab</p><p>ORCID: https://orcid.org/0009-0002-8406-7917</p><h3>Data Sources, Licensing and Research Independence</h3><p>This study uses publicly available open data from Irish public-sector organisations and other recognised providers, including the Central Statistics Office (CSO), Environmental Protection Agency (EPA), National Transport Authority (NTA), Pobal, Tailte Éireann and OpenStreetMap (OSM). Source datasets were reused under their respective licence and attribution conditions; Irish public-sector open data are generally released under CC BY 4.0, and OSM data are © OpenStreetMap contributors under the Open Database License (ODbL). The provider and dataset for every indicator are listed in the CTRL-01 Datasets sheet.</p><p>The SA-QoLI scores are derived measures, and the package contains no OpenStreetMap feature data and no source-dataset extracts. Pobal HP Index values (SEC-02) are shown in this web map for comparison and validation only. They carry no weight in the QoLI calculation. Source: Pobal, licensed under <a style="color:#9ec5ff" href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a> except where otherwise stated.</p><p>The indicators, domain scores, composite index values, classifications, statistical summaries and maps are derived analytical products developed by the author and are released under CC BY 4.0 (see the Copyright and Reuse Notice). They remain subject to any applicable third-party copyright, database rights and licence conditions of the source data. Spatial analyses use the Irish Transverse Mercator system (EPSG:2157) and Census Small Area geography.</p><p>SA-QoLI is an independently developed research index. It is not an official statistic and does not imply endorsement by any data provider. Responsibility for the methodology, results and conclusions rests with the author.</p><h3>Copyright and Reuse Notice</h3><p>SA-QoLI: A Small Area Quality of Life Index for the Republic of Ireland</p><p>© 2026 Spatial Evidence Lab. Author: José Freire (ORCID orcid.org/0009-0002-8406-7917).</p><h3>Licence</h3><p>Unless otherwise stated, the SA-QoLI data, statistics, control workbook, written documents, maps, figures and visualisations are released under the <a style="color:#9ec5ff" href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International licence (CC BY 4.0): creativecommons.org/licenses/by/4.0</a></p><form method="dialog"><button>Close</button></form></dialog>
+<script>
+const CONFIG={layer:null,minzoom:null,maxzoom:null,tms:false};
+const tileArchive=new pmtiles.PMTiles(new URL('/assets/maps/sel-001-ireland-qoli.pmtiles',location.origin).href);
+const S={"ENV-01":["Blue-Space Proximity",37.3,32.0],"ENV-02":["Green Space Availability",5.1,0.5],"ENV-03":["Heritage Proximity",63.8,68.5],"ENV-04":["Native Woodland Proximity",26.6,21.5],"ENV-05":["Park and Recreation Access",57.1,72.1],"HEA-01":["Age-Standardised Mortality",54.7,53.1],"HEA-02":["GP Accessibility",64.9,79.8],"HEA-03":["Health Centre Accessibility",63.2,71.9],"HEA-04":["Hospital Accessibility",56.3,60.9],"HEA-05":["Pharmacy Accessibility",55.0,68.8],"HEA-06":["Self-Rated Good Health",67.1,71.0],"HOU-01":["Property Price Affordability",63.1,67.9],"HOU-02":["Rent Affordability",66.9,72.9],"HOU-03":["Residential Crowding",68.3,73.5],"HOU-04":["Owner Occupancy",70.7,79.4],"HOU-05":["Renewable Energy Households",25.5,21.3],"HOU-06":["Vacancy Rate",72.3,76.7],"HOU-07":["Homes Without Central Heating",83.8,88.2],"MOB-01":["Average Commute Time",68.4,70.7],"MOB-02":["Public Transport Accessibility",51.9,63.4],"MOB-03":["Rail Accessibility",56.0,66.5],"MOB-04":["Transport Access for Car-Free Households",95.4,96.5],"MOB-05":["Work From Home",41.0,39.2],"MOB-06":["Active Travel to Work",22.9,14.5],"SEC-01":["Median Household Income",54.6,55.5],"SEC-03":["Dependency Ratio",57.0,57.6],"SEC-04":["Third-Level Education",42.2,38.9],"SEC-05":["Unemployment Rate",71.7,76.7],"SEC-06":["Household Internet Access",67.8,71.5],"SOC-01":["Community Facility Accessibility",57.4,67.9],"SOC-02":["Cultural Amenity Accessibility",14.3,2.5],"SOC-03":["Hospitality Accessibility",34.4,38.1],"SOC-04":["Retail Accessibility",54.6,66.5],"SOC-05":["Sports Accessibility",60.6,72.5],"SOC-06":["School and Early-Years Accessibility",67.0,77.0],"SOC-07":["Volunteering Rate",45.0,44.2],"WLK-01":["Footpath Density",28.8,20.5],"WLK-02":["Intersection Density",37.7,47.9],"WLK-03":["Land-Use Entropy",9.4,0],"WLK-04":["Residential Density",66.1,81.0],"QoLI":["Quality of Life Index",55.2,56.2]}, W={"ENV": 10.95, "HEA": 21.05, "HOU": 18.45, "MOB": 13.95, "SEC": 17.35, "SOC": 12.3, "WLK": 5.95};
+const D=[['SOC','Social & Community','#704477'],['ENV','Environment','#3c674f'],['HEA','Health','#8f3f43'],['HOU','Housing','#a96323'],['MOB','Mobility','#32736f'],['SEC','Socioeconomic','#806d29'],['WLK','Walkability','#36758e']];
+const PAL={q:['#eaf2f8','#084594'],SOC:['#f0e6f0','#704477'],ENV:['#ddebe2','#3c674f'],HEA:['#f7e3e3','#8f3f43'],HOU:['#f8ebdd','#a96323'],MOB:['#e2f1ef','#32736f'],SEC:['#f2eedb','#806d29'],WLK:['#e4eff5','#36758e'],DN:['#f8f0d8','#80601f']};
+const ramp=([a,b])=>[0,1,2,3,4].map(i=>'#'+[1,3,5].map(j=>{const x=parseInt(a.slice(j,j+2),16),y=parseInt(b.slice(j,j+2),16);return Math.round(x+(y-x)*i/4).toString(16).padStart(2,'0')}).join(''));
+const C=[[/daily_needs/,'Daily Needs','#80601f',70.6],[/^wlk_comp/,'Walkability Comp.','#36758e',35],[/^hou_[a-z].*(score|comp)/,'Housing Aff. & Condition','#a96323',69],[/^hea_[a-z].*comp/,'Health Access Comp.','#8f3f43',68.2],[/green_blue/,'Green-Blue-Rec.','#3c674f',44]];
+const DM={SOC:52.7,ENV:39.4,HEA:65.5,HOU:66.6,MOB:56.4,SEC:59,WLK:39};
+const comp=k=>C.find(c=>c[0].test(k));
+const BANDS=['Very low (0–20)','Low (20–40)','Moderate (40–60)','High (60–80)','Very high (80–100)'],NODATA='#bdbdbd';
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+// Fetch a tile, unzipping it if it was saved gzipped
+async function getTile(z,x,y){
+  const tile=await tileArchive.getZxy(z,x,y);
+  return tile?.data??null;
+}
+// Drop shapes with unreadable geometry so one of them cannot blank the whole tile
+let skipped=0;
+function walk(b){
+ let i=0;const out=[];
+ const num=()=>{let v=0,m=1,c;do{c=b[i++]??0;v+=(c&127)*m;m*=128}while(c&128);return v};
+ while(i<b.length){const s=i,tag=num(),w=tag&7;let d=i;
+  if(w===2){const n=num();d=i;i+=n}else if(w===0)num();else if(w===1)i+=8;else if(w===5)i+=4;else break;
+  if(i>b.length)break;
+  out.push({f:tag>>>3,w,raw:b.subarray(s,i),data:b.subarray(d,i)})}
+ return out}
+function valid(g){
+ let i=0;const num=()=>{let v=0,m=1,c;do{c=g[i++]??0;v+=(c&127)*m;m*=128}while(c&128);return v};
+ while(i<g.length){const c=num(),id=c&7;
+  if(id===1||id===2){for(let n=2*Math.floor(c/8);n>0;n--){if(i>=g.length)return false;num()}}
+  else if(id!==7)return false}
+ return true}
+function join(parts){const out=new Uint8Array(parts.reduce((n,p)=>n+p.length,0));let i=0;for(const p of parts){out.set(p,i);i+=p.length}return out}
+function wrap(tag,d){const head=[tag];let n=d.length;while(n>127){head.push(n%128|128);n=Math.floor(n/128)}head.push(n);return join([head,d])}
+function clean(buf){
+ return join(walk(new Uint8Array(buf)).map(l=>{if(l.f!==3||l.w!==2)return l.raw;
+  return wrap(26,join(walk(l.data).filter(x=>{if(x.f!==2)return true;
+   const ok=walk(x.data).every(p=>p.f!==4||valid(p.data));if(!ok)skipped++;return ok}).map(x=>x.raw)))})).buffer}
+maplibregl.addProtocol('qoli',async p=>{
+ const [zText,xText,yText]=p.url.slice(7).split('/');
+ const z=Number(zText),x=Number(xText),y=Number.parseInt(yText,10);
+ if(!Number.isInteger(z)||!Number.isInteger(x)||!Number.isInteger(y))return{data:new ArrayBuffer(0)};
+ const tile=await getTile(z,x,y);if(!tile)return{data:new ArrayBuffer(0)};
+ const before=skipped,data=clean(tile);
+ if(skipped>before)document.getElementById('status').textContent=`Skipped ${skipped} damaged shapes, last in tile ${z}/${x}/${y}`;
+ return{data}});
+
+// Minimal protobuf reader: layer names and attribute names from one tile
+function fields(bytes){
+  let i=0;const out=[];
+  const num=()=>{let v=0,m=1,b;do{b=bytes[i++];v+=(b&127)*m;m*=128}while(b&128);return v};
+  while(i<bytes.length){
+    const tag=num(),wire=tag&7;
+    if(wire===2){const n=num();out.push([tag>>>3,bytes.subarray(i,i+n)]);i+=n}
+    else if(wire===0)num(); else i+=wire===5?4:8;
+  }
+  return out;
+}
+const text=b=>new TextDecoder().decode(b);
+
+// Find zoom levels by requesting the tile over central Ireland at each zoom
+async function probe(){
+  const found=[];
+  await Promise.all([...Array(17).keys()].map(async z=>{
+    const n=2**z,x=Math.floor((-7.9+180)/360*n),r=53.4*Math.PI/180;
+    let y=Math.floor((1-Math.asinh(Math.tan(r))/Math.PI)/2*n);
+    if(CONFIG.tms)y=n-1-y;
+    const t=await getTile(z,x,y);
+    if(t)found.push({z,t});
+  }));
+  return found.sort((a,b)=>a.z-b.z);
+}
+
+
+const num=v=>v===''||v==null||isNaN(v)?null:+v,avg=a=>{a=a.filter(v=>v!=null);return a.length?a.reduce((x,y)=>x+y)/a.length:null};
+const ICON={SOC:'👥',ENV:'🌳',HEA:'➕',HOU:'🏠',MOB:'🚌',SEC:'💶',WLK:'🚶'};
+const POB=['Extremely Disadvantaged','Very Disadvantaged','Disadvantaged','Marginally Below Average','Marginally Above Average','Affluent','Very Affluent'];
+const PC=[0,1,2,3,4,5,6].map(i=>'#'+[[242,128],[238,109],[219,41]].map(([a,b])=>Math.round(a+(b-a)*i/6).toString(16).padStart(2,'0')).join(''));
+const pobal=v=>v==null?'No data':POB[Math.max(0,Math.min(6,Math.floor(v/10)+4))];
+function tog(c){document.body.classList.toggle(c);setTimeout(()=>window.MAP?.resize(),50)}
+const I={"ENV-01":"Straight-line distance in metres from the Small Area (SA) origin to the nearest eligible beach, lake or reservoir. Measures everyday access to blue-space amenity; shorter distances indicate better recreational and wellbeing opportunities.","ENV-02":"Percentage of SA land area covered by eligible green land cover (forest, nature reserve, park or recreation ground). Measures the availability of green space for recreation, physical activity and environmental amenity.","ENV-03":"Straight-line distance in metres from the SA origin to the nearest eligible heritage asset (archaeological site, castle, monument or ruin). Measures proximity to cultural and historic amenities that support local identity and leisure.","ENV-04":"Straight-line distance in metres from the SA origin to the nearest ancient or possible-ancient native woodland polygon (AW or PAW). Measures access to ecologically valuable woodland amenity; shorter distances are better.","ENV-05":"Straight-line distance in metres from the SA origin to the nearest park, recreation ground or playground. Measures routine access to outdoor recreation and play space.","HEA-01":"Age-standardised deaths per 100,000 population in the Local Electoral Area (LEA), 2022. Measures population health outcomes; each SA receives the rate of its containing LEA. Lower mortality indicates better health outcomes.","HEA-02":"Straight-line distance in metres from the SA origin to the nearest GP practice. Measures physical access to primary medical care; shorter distances reduce travel burden and improve access to routine care.","HEA-03":"Straight-line distance in metres from the SA origin to the nearest health centre. Measures access to local, non-hospital healthcare services; shorter distances are better.","HEA-04":"Straight-line distance in metres from the SA origin to the nearest hospital. Measures access to hospital services (all hospital records in the source; not restricted to emergency departments); shorter distances are better.","HEA-05":"Straight-line distance in metres from the SA origin to the nearest community pharmacy. Measures access to medicines, advice and minor-health services; shorter distances are better.","HEA-06":"Percentage of SA residents rating their general health as good or very good. Measures self-assessed health and complements the LEA-level mortality indicator with an SA-level wellbeing measure.","HOU-01":"ED median property sale price divided by ED median net household income. Measures relative housing-cost pressure; a lower price-to-income ratio indicates greater affordability.","HOU-02":"Estimated annual rent as a percentage of ED median net household income, using an inverse-distance-weighted mean of nearby town rents. Measures recurring rental-cost pressure relative to local income; lower shares indicate greater affordability.","HOU-03":"Estimated persons per room in private households with a stated room count. Measures residential occupancy pressure; lower values indicate less crowding and more living space per person.","HOU-04":"Percentage of households that own their home, with or without a mortgage. Measures housing tenure; higher ownership can indicate greater housing security, though it is a limited proxy for quality of life.","HOU-05":"Percentage of households reporting a renewable energy source. Measures adoption of more sustainable household energy; higher shares are better.","HOU-06":"Percentage of dwellings recorded as other vacant, excluding holiday homes. Measures unoccupied housing stock; lower vacancy indicates more effective use of the housing stock.","HOU-07":"Percentage of households with no central heating. Measures housing quality and potential fuel poverty; lower shares indicate better heating provision.","MOB-01":"Estimated mean one-way commute time in minutes for commuters. Measures time burden of travel to work; shorter commutes leave more time for other activities.","MOB-02":"Straight-line distance in metres from the SA origin to the nearest public-transport stop. Measures physical access to bus services; shorter distances are better. It does not measure service frequency or reliability.","MOB-03":"Straight-line distance in metres from the SA origin to the nearest railway, DART or Luas station. Measures access to higher-capacity rail transit; shorter distances are better.","MOB-04":"Share of car-free households adjusted by the lack of nearby public-transport access. Measures mobility disadvantage for households without a car; lower values indicate better equitable transport access.","MOB-05":"Percentage of workers who mainly work from home. Measures prevalence of remote work, which can reduce commuting and increase flexibility.","MOB-06":"Percentage of commuters who walk or cycle to work. Measures use of active travel modes, associated with health and lower-carbon mobility; higher shares are better.","SEC-01":"Median net household income in the ED containing the SA, expressed relative to the reference median. Measures economic capacity of households; higher income indicates greater capacity to meet needs and absorb shocks.","SEC-02":"Pobal HP deprivation/affluence index at ED level. Retained for validation and diagnostics only; it is not scored in the Quality of Life Index.","SEC-03":"Dependents aged 0-14 or 65+ per 100 residents aged 15-64. Measures the ratio of dependants to working-age residents; lower values indicate lower potential care dependency.","SEC-04":"Percentage of the population with a third-level qualification. Measures educational attainment, associated with employment opportunity and socioeconomic capacity; higher shares are better.","SEC-05":"Unemployed persons as a percentage of the labour force. Measures labour-market exclusion and economic insecurity; lower rates are better.","SEC-06":"Percentage of households with a broadband or other internet connection. Measures digital connectivity, supporting access to information, services, education and work; higher shares are better.","SOC-01":"Straight-line distance in metres from the SA origin to the nearest community centre, post office or town hall. Measures access to everyday civic and community facilities; shorter distances are better.","SOC-02":"Distance-weighted accessibility to cultural venues within 3 km, adjusted for the number of distinct venue types present (arts centre, cinema, library, museum, theatre). Measures both the amount and diversity of cultural amenity; higher values are better.","SOC-03":"Distance-weighted accessibility to cafés, restaurants, pubs and bars within 2 km; fast-food outlets receive half weight. Measures access to social and hospitality venues; higher values are better.","SOC-04":"Straight-line distance in metres from the SA origin to the nearest eligible day-to-day shop. Measures access to routine retail such as supermarkets, convenience stores, bakeries and greengrocers; shorter distances are better.","SOC-05":"Straight-line distance in metres from the SA origin to the nearest eligible sports facility. Measures access to physical-activity and recreation infrastructure; shorter distances are better.","SOC-06":"Average of the straight-line distances from the SA origin to the nearest primary school and nearest kindergarten. Measures access to education and early-years services; shorter distances are better.","SOC-07":"Percentage of residents aged 15+ who volunteer. Measures social capital and community participation; higher rates are better.","WLK-01":"Footpath length in kilometres per square kilometre of built-up area. Measures pedestrian infrastructure provision; higher density supports walking and local access.","WLK-02":"Number of qualifying street intersections (node degree >= 3) per square kilometre of built-up area. Measures street-network connectivity; higher density supports shorter, more direct walking routes.","WLK-03":"Normalised Shannon entropy of land-use mix across six classes (commercial, industrial, park, recreation ground, residential, retail). Measures diversity of land uses; higher values indicate more mixed, walkable neighbourhoods.","WLK-04":"Residential dwellings per square kilometre of built-up area. Measures residential density; higher density can support local services and public transport, subject to housing quality and green-space provision.","Domain ID":"Domain name, Declared weight (%)% of the overall index. Notes","ENV":"Environmental Quality, 10.95% of the overall index. Proximity to blue space (beach or inland water), heritage assets and native woodland; green-space cover (ENV-02) and park access (ENV-05).","HEA":"Health and Wellbeing, 21.05% of the overall index. HEA-01 assigns a Local Electoral Area (LEA) rate to Small Areas (SAs); HEA-02 to HEA-05 measure distance to health services; HEA-06 is the SA-level self-rated good-health share.","HOU":"Housing and Affordability, 18.45% of the overall index. HOU-01 uses an Electoral Division (ED) price-to-income ratio; HOU-02 allocates rent to SAs and uses ED income; HOU-03 to HOU-07 use census ratios and shares.","MOB":"Mobility, 13.95% of the overall index. MOB-04 adjusts the car-free household share using a stop-access score from raw nearest-stop distance (independent of the MOB-02 score). MOB-06 is the walk/cycle share of commuters.","SEC":"Socioeconomic Conditions, 17.35% of the overall index. SEC-02 (Pobal HP Index) has weight 0 and is used for validation only.","SOC":"Social and Community Wellbeing, 12.3% of the overall index. Access to community, cultural, hospitality, retail and sports amenities. Distance indicators are measured from the SA centroid origin (point-on-surface if the centroid is outside the SA); SOC-02 and SOC-03 use an exponential kernel. SOC-06 (schools and kindergartens) uses the same origin and kernel; SOC-07 (volunteering) is a census share.","WLK":"Walkability, 5.95% of the overall index. Footpath density, intersection density and residential density on built-up area; land-use entropy.","daily_needs":"Equal-weighted mean of the component scores (0–100, higher is better): SOC-01, SOC-04, SOC-06, HEA-02, HEA-05, MOB-02.","wlk_comp":"Equal-weighted mean of the component scores (0-100, higher is better): WLK-01, WLK-02, WLK-03, WLK-04, MOB-06","hou_":"Equal-weighted mean of the component scores (0-100, higher is better): HOU-01, HOU-02, HOU-03","hea_":"Equal-weighted mean of the component scores (0-100, higher is better): HEA-02, HEA-03, HEA-04, HEA-05","green_blue":"Equal-weighted mean of the component scores (0-100, higher is better): ENV-01, ENV-02, ENV-05, SOC-05"};
+function drag(handle,move){handle.onpointerdown=e=>{if(e.target.closest('button'))return;move.start?.(e);handle.setPointerCapture(e.pointerId);handle.onpointermove=move;handle.onpointerup=()=>handle.onpointermove=null}}
+function mover(box){let x,y;const f=e=>{box.style.left=e.clientX-x+'px';box.style.top=Math.max(0,e.clientY-y)+'px';box.style.right=box.style.bottom='auto'};
+ f.start=e=>{x=e.clientX-box.offsetLeft;y=e.clientY-box.offsetTop};return f}
+function float(id,cls){const box=$(id);box.classList.toggle('float');document.body.classList.toggle(cls);box.style.cssText='';setTimeout(()=>window.MAP?.resize(),50)}
+function size(v,px){document.body.style.setProperty(v,Math.max(220,Math.min(600,px))+'px');window.MAP?.resize()}
+drag($('gl'),e=>size('--l',e.clientX));drag($('gr'),e=>size('--r',innerWidth-e.clientX));
+drag($('legend'),mover($('legend')));
+document.addEventListener('pointerdown',e=>{const g=e.target.closest('.drag');if(g&&!g.onpointerdown){drag(g,mover(g.closest('aside')));g.onpointerdown(e)}},true);
+const lb=el('button','','Undock / dock'),lg=el('div','drag','⠿ Drag to move');lb.onclick=()=>float('left','fl');$('left').querySelector('.top').prepend(lg,lb);
+async function start(){
+ const found=await probe();if(!found.length)throw Error('No tiles found. Keep index.html beside the zoom folders.');
+ const layer=fields(new Uint8Array(found.at(-1).t)).filter(f=>f[0]===3).map(f=>fields(f[1])).find(l=>!CONFIG.layer||text(l.find(f=>f[0]===1)[1])===CONFIG.layer);
+ const name=text(layer.find(f=>f[0]===1)[1]),keys=layer.filter(f=>f[0]===3).map(f=>text(f[1]));
+ const key={};let pk;for(const k of keys){if(/_raw$/.test(k))continue;if(/pobal/.test(k)){pk=k;continue}const m=k.match(/^([a-z]{3})_?(\d\d)/i);if(m)key[(m[1]+'-'+m[2]).toUpperCase()]=k}
+ const overall=keys.find(k=>/^qol_?(index|score|i)$/i.test(k)),comps=C.map(c=>keys.find(k=>c[0].test(k)&&!/decile|rank/.test(k))).filter(Boolean);
+ const ids=d=>Object.keys(key).filter(i=>i.startsWith(d)).sort();
+ const M={};if(overall)M.q=['Overall QoLI',[overall]];
+ for(const [d,n] of D)if(ids(d).length)M[d]=[n+' (domain mean)',ids(d).map(i=>key[i])];
+ for(const i in key)M[i]=[S[i]?.[0]||i,[key[i]]];
+ for(const k of comps)M[k]=[comp(k)[1],[k]];
+ for(const m in M){$('field').add(new Option(M[m][0],m));$('fsel').add(new Option(M[m][0],m))}
+ if(pk)$('field').add(new Option('Pobal HP (validation only, not scored)','P'));
+ const pick=m=>{$('field').value=m;paint()};
+ const btn=(m,label)=>{const b=el('button','ind',label);b.dataset.m=m;b.onclick=()=>pick(m);return b};
+ for(const [d,n,c] of D){const x=el('details');x.style.setProperty('--c',c);const s=el('summary','',`${ICON[d]} ${n}`),sc=el('span','sc');sc.id='sc-'+d;s.append(sc);x.append(s,...ids(d).map(i=>btn(i,M[i][0])));if(d==='SEC'&&pk)x.append(btn('P','Pobal HP (validation only, not scored)'));$('domains').append(x)}
+ const all=()=>[...$('domains').children];
+ $('all').onclick=()=>{const o=!all().every(x=>x.open);all().forEach(x=>x.open=o);$('all').textContent=o?'Collapse all':'Expand all'};
+ $('find').oninput=e=>{const t=e.target.value.toLowerCase();for(const x of all()){let hit=false;for(const b of x.querySelectorAll('.ind')){const ok=(b.textContent+x.firstChild.textContent).toLowerCase().includes(t);b.hidden=!ok;hit||=ok}x.hidden=!hit;if(t)x.open=hit}};
+ const ex=m=>{const v=M[m][1].map(k=>['case',['all',['has',k],['!=',['get',k],'']],['to-number',['get',k],-1],-1]);
+  if(v.length===1)return v[0];const n=['+',...v.map(a=>['case',['>=',a,0],1,0])];
+  return['case',['>',n,0],['/',['+',...v.map(a=>['max',a,0])],n],-1]};
+ const map=window.MAP=new maplibregl.Map({container:'map',hash:true,center:[-7.9,53.4],zoom:6.5,style:{version:8,sources:{
+  bg:{type:'raster',tileSize:256,maxzoom:16,tiles:['https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}'],attribution:'Esri, HERE, Garmin, © OpenStreetMap contributors'},
+  q:{type:'vector',tiles:['qoli://{z}/{x}/{y}.pbf'],scheme:CONFIG.tms?'tms':'xyz',minzoom:CONFIG.minzoom??found[0].z,maxzoom:CONFIG.maxzoom??found.at(-1).z,attribution:'CSO Small Areas, QoLI'}},
+  layers:[{id:'bg',type:'raster',source:'bg'},{id:'fill',type:'fill',source:'q','source-layer':name,paint:{'fill-color':NODATA}},{id:'edge',type:'line',source:'q','source-layer':name,paint:{'line-color':'#1d283c','line-width':['interpolate',['linear'],['zoom'],6,.1,12,.8]}}]}});
+ map.addControl(new maplibregl.NavigationControl({showCompass:false}));map.addControl(new maplibregl.ScaleControl(),'bottom-right');
+ let filters=[],cur,pin,at,tab='Domains',sort=false,nat=true;
+ function apply(){const live=$('fsel').value?[[$('fsel').value,+$('lo').value,+$('cut').value]]:[],all=[...filters,...live];
+  const f=all.length?['all',...all.flatMap(([m,a,b])=>[['>=',ex(m),a],['<=',ex(m),b]])]:null;map.setFilter('fill',f);map.setFilter('edge',f);
+  $('cv').textContent=$('lo').value+'–'+$('cut').value;$('chips').textContent=filters.map(([m,a,b])=>`${M[m][0]} ${a}–${b}`).join(' · ')}
+ function paint(){const m=$('field').value;let v,stops,items;
+  if(m==='P'){v=['case',['has',pk],['to-number',['get',pk],-999],-999];stops=[-998,PC[0],-30,PC[1],-20,PC[2],-10,PC[3],0,PC[4],10,PC[5],20,PC[6]];items=POB.map((l,i)=>[l,PC[i]]).reverse()}
+  else{const k=comp(m),P=ramp(PAL[m]||PAL[m.slice(0,3)]||(k?PAL[{'#80601f':'DN','#36758e':'WLK','#a96323':'HOU','#8f3f43':'HEA','#3c674f':'ENV'}[k[2]]]:PAL.q));v=ex(m);stops=[0,P[0],20,P[1],40,P[2],60,P[3],80,P[4]];items=BANDS.map((l,i)=>[l,P[i]])}
+  map.setPaintProperty('fill','fill-color',['step',v,NODATA,...stops]);
+  $('legend').replaceChildren(el('b','',m==='P'?'Pobal HP (validation only, not scored)':M[m][0]),...[...items,['No data',NODATA]].map(([l,c])=>{const d=el('div'),s=el('i');s.style.background=c;d.append(s,l);return d}));
+  for(const b of document.querySelectorAll('.ind'))b.classList.toggle('on',b.dataset.m===m)}
+ const val=(p,m)=>avg(M[m][1].map(k=>num(p[k])));
+ const med=m=>S[m]?.[2]??DM[m]??comp(m)?.[3];
+ const gap=(p,m)=>{const v=val(p,m),r=pin?val(pin,m):med(m);return v==null||r==null?null:v-r};
+ function row(p,m,label,c){const v=val(p,m),ref=pin?val(pin,m):med(m),d=gap(p,m),r=el('div','row'),bar=el('div','bar'),b=el('b');
+  b.style.cssText=`width:${v??0}%;background:${c}`;bar.append(b);if(nat&&ref!=null){const s=el('s');s.style.left=ref+'%';bar.append(s)}
+  const name=el('span','',label),ib=el('button','info','ⓘ'),desc=el('div','desc',I[m]||I[Object.keys(I).find(k=>k.includes('_')&&comp(m)?.[0].test(k==='hou_'?'hou_x_score':k==='hea_'?'hea_x_comp':k))]||'');desc.hidden=true;ib.setAttribute('aria-label','About '+label);ib.onclick=()=>desc.hidden=!desc.hidden;name.append(ib);r.append(name,bar,el('b','',v?.toFixed(1)??'—'),el('span',d<0?'dn':'up',d==null?'':(d<0?'↓':'↑')+Math.abs(d).toFixed(1)));const w=el('div');w.append(r,desc);return w}
+ const toggle=(label,state,fn)=>{const b=el('button',state?'on':'',label);b.onclick=()=>{fn();show()};return b};
+ function show(){const p=cur,get=re=>p[keys.find(k=>re.test(k))]??'—',v=overall?num(p[overall]):null,mean=S.QoLI[1];
+  const top=el('div','top'),zm=el('button','','Zoom to');zm.onclick=()=>map.easeTo({center:at,zoom:12});
+  top.append(toggle(pin?'Unpin comparison':'📌 Pin to compare',pin,()=>pin=pin?null:cur),' ',zm);
+  const ov=el('div','bar'),fill=el('b'),mk=el('s');fill.style.cssText=`width:${v??0}%;background:#4a97c9`;mk.style.left=mean+'%';ov.append(fill,mk);
+  const geo=el('details');geo.append(el('summary','','Geography & classification'));
+  for(const [l,re] of [['SA id',/^area_name$/],['Classification',/^classification/],['LEA',/^lea_/],['County',/^county/]])geo.append(el('div','',l+': '+get(re)));
+  const tabs=el('div','tabs');for(const t of ['Domains','Composites','Indicators'])tabs.append(toggle(t,tab===t,()=>tab=t));
+  const body=[el('p','m',{Domains:'Domains group related indicators. Scores here are an unofficial simple mean.',Composites:'Composites are separate themed averages of selected indicators. They are not added to the overall index.',Indicators:'Indicators are the individual measures, each scored 0–100 (higher is better).'}[tab])];
+  if(tab==='Domains'){body.push(toggle('Sort by biggest gap',sort,()=>sort=!sort),' ',toggle('National marker',nat,()=>nat=!nat));
+   const list=D.filter(([d])=>M[d]);if(sort)list.sort((a,b)=>Math.abs(gap(p,b[0])??0)-Math.abs(gap(p,a[0])??0));
+   for(const [d,n,c] of list){body.push(row(p,d,`${ICON[d]} ${n}`,c))}}
+  else if(tab==='Composites')body.push(...comps.map(k=>row(p,k,M[k][0],comp(k)[2])));
+  else for(const [d,n,c] of D){const x=el('details');x.style.setProperty('--c',c);x.append(el('summary','',`${ICON[d]} ${n}`),...ids(d).map(i=>row(p,i,M[i][0],c)));if(d==='SEC'&&pk)x.append(el('div','',`Pobal HP: ${pobal(num(p[pk]))} (${p[pk]??'—'}). ${I['SEC-02']}`));body.push(x)}
+  const grab=el('div','drag','⠿ Drag to move'),dock=el('button','',document.body.classList.contains('fr')?'Dock panel':'Undock');dock.onclick=()=>{float('info','fr');show()};
+  top.prepend(grab);top.append(' ',dock,el('h2','',get(/^lea_/)),el('div','big',v?.toFixed(1)??'—'),el('div','',`Overall QoLI · decile ${get(/decile/)} of 10`),ov,
+   el('div',v<mean?'dn':'up',v==null?'':`${v<mean?'↓':'↑'} ${Math.abs(v-mean).toFixed(1)} vs national mean ${mean} (median ${S.QoLI[2]})`));
+  $('info').replaceChildren(top,geo,tabs,
+   el('p','m',pin?`Compared with pinned area ${pin.area_name}`:'Arrows and markers show the national median'),...body,el('p','m','© 2026 Spatial Evidence Lab · José Freire · CC BY 4.0 · . See About for data sources.'));
+  for(const [d] of D)if(M[d])$('sc-'+d).textContent=val(p,d)?.toFixed(0)??'—'}
+ map.on('load',()=>{if(!skipped)$('status').textContent='';paint();apply()});
+ map.on('idle',()=>$('count').textContent=new Set(map.queryRenderedFeatures({layers:['fill']}).map(f=>f.properties.area_name)).size.toLocaleString()+' areas shown in view');
+ map.on('error',e=>$('status').textContent=e.error?.message||'A tile failed to load.');
+ map.on('click','fill',e=>{cur=e.features[0].properties;at=e.lngLat;document.body.classList.remove('nr');map.resize();show()});
+ $('field').onchange=paint;$('fsel').onchange=apply;
+ $('lo').oninput=()=>{if(+$('lo').value>+$('cut').value)$('cut').value=$('lo').value;apply()};
+ $('cut').oninput=()=>{if(+$('cut').value<+$('lo').value)$('lo').value=$('cut').value;apply()};
+ $('add').onclick=()=>{const m=$('fsel').value;if(m){filters.push([m,+$('lo').value,+$('cut').value]);$('fsel').value='';apply()}};
+ $('clr').onclick=()=>{filters=[];$('fsel').value='';$('lo').value=0;$('cut').value=40;apply()};
+ $('reset').onclick=()=>{location.href=location.pathname};
+ for(const b of document.querySelectorAll('.ind'))b.title=I[b.dataset.m]||'';
+ D.forEach(([d],i)=>{const x=$('domains').children[i];if(x)x.firstChild.title=I[d]});
+ $('q').onkeydown=async e=>{if(e.key!=='Enter'||!e.target.value)return;
+  try{const r=await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ie&q='+encodeURIComponent(e.target.value))).json();
+   if(r[0])map.flyTo({center:[+r[0].lon,+r[0].lat],zoom:12});else $('status').textContent='Place not found.'}catch{$('status').textContent='Search is unavailable.'}};
+}
+$('meth').append(el('h2','','Methodology'),el('p','','. Scores run from 0 to 100, higher is better. The overall index is a weighted sum of indicator scores.'),...D.map(([d,n])=>el('p','',`${n}, weight ${W[d]}%: `+Object.keys(S).filter(i=>i.startsWith(d)).map(i=>S[i][0]).join('; '))));
+const close=el('button','','Close');close.onclick=()=>$('meth').close();$('meth').append(close);
+$('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('share').textContent='Link copied'}catch{$('share').textContent='Copy from address bar'}};
+start().catch(e=>$('status').textContent=e.message);
+</script></body></html>
