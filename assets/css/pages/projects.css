@@ -344,7 +344,7 @@
     transition: border-color var(--sel-transition), transform var(--sel-transition), background-color var(--sel-transition);
 }
 
-.projects-page .project-card:hover {
+.projects-page .project-card:not(.project-card--unavailable):hover {
     border-color: var(--sel-accent);
     transform: translateY(-2px);
     background: var(--sel-raised);
@@ -363,7 +363,7 @@
     transition: transform .35s ease;
 }
 
-.projects-page .project-card:hover .project-card-image {
+.projects-page .project-card:not(.project-card--unavailable):hover .project-card-image {
     transform: scale(1.025);
 }
 
@@ -1327,7 +1327,7 @@
 }
 
 .projects-page .featured-project:hover,
-.projects-page .project-card:hover {
+.projects-page .project-card:not(.project-card--unavailable):hover {
     border-color: var(--sel-accent);
     transform: translateY(-2px);
     background: var(--sel-raised);

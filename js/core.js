@@ -52,7 +52,7 @@
         });
 
         document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape") {
+            if (event.key === "Escape" && siteNav.classList.contains("is-open")) {
                 closeMenu();
                 menuToggle.focus();
             }
