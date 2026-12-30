@@ -1,0 +1,7 @@
+scenario,lambda_factor,n,spearman_rho,mean_qoli,mean_delta,median_qoli,sd,pct_same_decile,pct_move_1_decile,pct_move_2plus_deciles,top_decile_overlap,bottom_decile_overlap
+all_13_single_distance_lambda_x0.50,0.5,18914,0.9933,50.4599,-4.7869,51.0884,8.6933,75.2406,24.7436,0.0159,0.8927,0.9223
+all_13_single_distance_lambda_x0.75,0.75,18914,0.9988,53.2395,-2.0073,54.1355,9.0182,89.3518,10.6482,0,0.954,0.9715
+all_13_single_distance_lambda_x1.00,1,18914,1,55.2468,0,56.1616,9.0042,100,0,0,1,1
+all_13_single_distance_lambda_x1.25,1.25,18914,0.9991,56.7964,1.5496,57.6966,8.8568,90.9379,9.0621,0,0.9683,0.9757
+all_13_single_distance_lambda_x1.50,1.5,18914,0.997,58.0408,2.794,58.9035,8.6583,83.4937,16.5063,0,0.9403,0.9614
+all_13_single_distance_lambda_x2.00,2,18914,0.9904,59.9314,4.6846,60.6347,8.234,70.3659,29.5125,0.1216,0.9033,0.9345

@@ -543,6 +543,24 @@ body.project-sel001 .sel001-output-grid article > a:hover {
   text-decoration: underline;
 }
 
+body.project-sel001 .sel001-output-grid ul {
+  margin: 16px 0 0;
+  padding-left: 18px;
+  color: var(--sel-body);
+}
+
+body.project-sel001 .sel001-output-grid li {
+  margin-top: 8px;
+  font-size: .75rem;
+  line-height: 1.5;
+}
+
+body.project-sel001 .sel001-output-grid li a {
+  color: var(--sel-accent-soft);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
 body.project-sel001 .sel001-limitations {
   margin-top: 18px;
   border: 1px solid var(--sel-border);
