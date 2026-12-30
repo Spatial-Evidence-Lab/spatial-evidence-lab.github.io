@@ -1,0 +1,4 @@
+scope,slope_per_100km,r_squared,westernmost_mean,easternmost_mean,min_band_mean,max_band_mean,slope_per_band_step,r_squared_band_means,notes
+all_sas,4.812875,0.17029431,46.8,61.5,46.8,63.6,0.6761,0.6057,SA-level regression of QoLI on easting; slope and R-squared as in T.01 profile and CTRL-01. Per-band columns are regression of the 20 band means on band_id.
+within_settlement_classes,0.619587,0.0062,,,,,,,"Slope of QoLI on easting with settlement-class fixed effects (points per 100 km); r_squared is the partial R-squared. Recomputed 2026-12-20 from DATA-03 and DATA-04 (replaces 0.47 / 0.005, which was class-demeaned QoLI regressed on raw easting)."
+theil_sen_band_position,5.655,,,,,,0.7282,,"Theil-Sen slope of the 20 band means against band position (0.7282 points per band step, 95% CI 0.371 to 1.059), expressed per 100 km at about 12.9 km per band: 5.655 (95% CI 2.88 to 8.22). Against band centroid easting in km the Theil-Sen slope is 6.105 (3.217 to 9.813)."

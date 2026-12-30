@@ -1,0 +1,7 @@
+settlement_class,class_order,n_sa,mean_qoli,mean_soc,mean_env,mean_hea,mean_hou,mean_mob,mean_sec,mean_wlk
+Cities,1,6250,62.53,68.31,40.24,73.16,57.37,69.57,64.99,46.37
+Satellite urban towns,2,2224,60.95,59.86,35.73,69.84,67.96,58.23,66.74,45.94
+Independent urban towns,3,3325,56.42,59.7,34.08,62.12,70.33,62.08,47.6,39.89
+Rural - high urban influence,4,2401,49.66,30.33,24.9,45.13,76.63,42.2,66.03,37.29
+Rural - moderate urban influence,5,2362,46.46,27.93,24.42,40.87,76.66,41.39,57.58,30.86
+Highly rural / remote,6,2357,43.4,27.65,26.61,39.84,71.23,41.97,47.17,25.56

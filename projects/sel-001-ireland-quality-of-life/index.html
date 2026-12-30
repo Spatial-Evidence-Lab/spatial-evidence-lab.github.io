@@ -110,7 +110,7 @@
 
         <div class="sel001-overview-grid">
           <div class="sel001-overview-copy">
-            <p>The model combines indicator scores into seven weighted domains and an overall index. Looking at the components alongside the composite helps show which dimensions contribute to the differences between places.</p>
+            <p>The model combines indicator scores into seven domains and an overall index. Looking at the components alongside the composite helps show which dimensions contribute to the differences between places.</p>
             <div class="sel001-principal-finding">
               <span>INDEX SUMMARY</span>
               <p>For the 18,914 Small Areas with complete overall scores, the control workbook reports a mean QoLI of 55.247 and a median of 56.162 on the 0&ndash;100 scale.</p>
@@ -221,6 +221,7 @@
           </article>
         </div>
 
+        <div class="sel001-note"><strong>Domain weights.</strong> The percentages shown above are sums of the global indicator weights, not additional multipliers. Partial-domain scores use the available indicators under the documented rules; missing overall scores are not imputed or reweighted.</div>
         <div class="sel001-method-guardrail"><strong>Model status.</strong> Parameters, weights and scores are frozen in CTRL-01. SOC-07 uses k=47.6, WLK-03 is corrected, and WLK-04 uses OSM land-use built-up area. These are release-specific choices documented for reproducibility, not universal assumptions.</div>
       </section>
 
@@ -265,11 +266,12 @@
         <div class="sel001-findings-grid">
           <article><span>01 &middot; OVERALL DISTRIBUTION</span><h3>Scores centre in the middle of the scale.</h3><p>Across 18,914 complete-case Small Areas, the reported mean is 55.247 and median is 56.162 on a 0&ndash;100 scale.</p></article>
           <article><span>02 &middot; SETTLEMENT CONTEXT</span><h3>Grouped means differ by settlement class.</h3><p>CTRL-01 reports mean scores of 62.5 for cities, 61.0 for satellite urban towns, 56.4 for independent towns, 49.7 for high rural, 46.5 for moderate rural and 43.4 for highly rural areas.</p></article>
-          <article><span>03 &middot; DOMAIN WEIGHTS</span><h3>Health has the largest domain weight.</h3><p>Health contributes 21.05%, followed by housing at 18.45% and socioeconomic conditions at 17.35%. These are model weights, not estimates of causal importance.</p></article>
+          <article><span>03 &middot; DOMAIN CONTRASTS</span><h3>Composite scores can mask trade-offs.</h3><p>Housing scores show a different settlement pattern from several access-related domains. Health has the largest model weight at 21.05%; weights are not estimates of causal importance.</p></article>
           <article><span>04 &middot; COVERAGE</span><h3>Five areas lack a full composite.</h3><p>Complete-case scoring covers 18,914 of 18,919 Small Areas. Partial domain scores are available for all areas, with missingness retained as a limitation rather than hidden by reweighting.</p></article>
         </div>
 
         <div class="sel001-muted-note"><strong>Spatial statistics.</strong> CTRL-01 notes that LISA significance tables for some atlas outputs are absent. Cluster-significance counts are therefore not reported here.</div>
+        <div class="sel001-muted-note"><strong>Sensitivity scope.</strong> The partial distance-decay test covers 13 single-distance indicators, not all accessibility measures, network travel times or settlement-class and county results. See SENS-05 and PAP-01 below for the scenarios and their limitations.</div>
       </section>
 
       <section aria-labelledby="contribution-title" class="publication-section sel001-section sel001-section-dark" id="contribution">
@@ -294,13 +296,71 @@
             <p class="publication-number">08 &middot; OUTPUTS</p>
             <h2 id="outputs-title">Explore the evidence package.</h2>
           </div>
-          <p class="publication-intro">The project page presents the model and interpretation guidance alongside the interactive map and its published tile archive.</p>
+          <p class="publication-intro">Start with CTRL-01 and METH-01, then use the data and indicator dictionary to examine the scores. Supporting tables and sensitivity results provide context for the findings.</p>
         </div>
 
         <div class="sel001-output-grid">
-          <article><span>EXPLORE</span><h3>Interactive map</h3><p>Inspect overall, domain and indicator scores by Small Area.</p><a href="/projects/sel-001-ireland-quality-of-life/map/">Open the map &rarr;</a></article>
-          <article><span>MAP DATA</span><h3>Vector tile archive</h3><p>PMTiles archive used by the interactive viewer.</p><a download href="/assets/maps/sel-001-ireland-qoli.pmtiles">Download the map archive &darr;</a></article>
-          <article><span>RESEARCH CODE</span><h3>Project repository</h3><p>Browse the project page, map viewer and supporting site code.</p><a href="https://github.com/Spatial-Evidence-Lab/spatial-evidence-lab.github.io/tree/main/projects/sel-001-ireland-quality-of-life" rel="noopener noreferrer" target="_blank">View SEL-001 files &nearr;</a></article>
+          <article>
+            <span>CORE &middot; START HERE</span><h3>Model and methods</h3>
+            <p>CTRL-01 controls frozen parameters, weights and scores; METH-01 explains the model and its limitations. DICT-01 describes the indicators.</p>
+            <ul>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/CTRL-01_Control-Workbook.xlsx">CTRL-01 Control Workbook (XLSX)</a></li>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/METH-01_Methodological-Specification.docx">METH-01 Methodological Specification (DOCX)</a></li>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/DICT-01_Indicator-Dictionary.docx">DICT-01 Indicator Dictionary (DOCX)</a></li>
+            </ul>
+          </article>
+          <article>
+            <span>CORE &middot; DATA</span><h3>Small Area data</h3>
+            <p>Indicator and domain scores and geographic identifiers. The Pobal HP validation values are not included in DATA-01.</p>
+            <ul>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/DATA-01_sa_q_wide.csv">DATA-01 Indicator scores (CSV)</a></li>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/DATA-03_sa_qoli_domain_scores.csv">DATA-03 Overall and domain scores (CSV)</a></li>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/DATA-04_sa_geography.csv">DATA-04 Geography linkage (CSV)</a></li>
+            </ul>
+          </article>
+          <article>
+            <span>REPORTS</span><h3>Research papers</h3>
+            <p>Read the methods and validation analysis alongside the spatial patterns report.</p>
+            <ul>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/PAP-01_Methods-Validation.pdf">PAP-01 Methods and Validation (PDF)</a></li>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/PAP-02_Spatial-Patterns.pdf">PAP-02 Spatial Patterns (PDF)</a></li>
+            </ul>
+          </article>
+          <article>
+            <span>SUPPORTING DATA</span><h3>Profiles and correlations</h3>
+            <p>Tables supporting the settlement, east&ndash;west and indicator comparisons.</p>
+            <ul>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/SEL001_T_01_EAST_WEST_PROFILE.csv">East&ndash;west profile (CSV)</a></li>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/SEL001_T_01_EAST_WEST_SUMMARY.csv">East&ndash;west summary (CSV)</a></li>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/SEL001_T_02_DOMAIN_SETTLEMENT_PROFILE.csv">Domain and settlement profile (CSV)</a></li>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/SEL001_T_03_INDICATOR_CORRELATION.csv">Indicator correlations (CSV)</a></li>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/SEL001_T_03_INDICATOR_CORRELATION_MATRIX.csv">Correlation matrix (CSV)</a></li>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/SEL001_T_04_AREA_AGGREGATES.csv">Area aggregates (CSV)</a></li>
+            </ul>
+          </article>
+          <article>
+            <span>SUPPORTING DATA</span><h3>Sensitivity analysis</h3>
+            <p>Protocols and scenario results for weights, housing&ndash;health and partial distance-decay sensitivity.</p>
+            <ul>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/SENS-01_sensitivity-protocols.txt">SENS-01 Sensitivity protocols (TXT)</a></li>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/SENS-02_HOU-HEA-scenario-sensitivity.csv">SENS-02 Housing&ndash;health scenarios (CSV)</a></li>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/SENS-03_weight-sensitivity-summary.csv">SENS-03 Weight sensitivity summary (CSV)</a></li>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/SENS-04_weight-sensitivity-rho-draws.csv">SENS-04 Weight sensitivity draws (CSV)</a></li>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/SENS-05_lambda-partial-sensitivity_README.txt">SENS-05 Scope and methods (TXT)</a></li>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/SENS-05_lambda-partial-scenarios.csv">SENS-05 Combined scenarios (CSV)</a></li>
+              <li><a href="/assets/outputs/sel-001-ireland-qoli/SENS-05_lambda-partial-one-at-a-time.csv">SENS-05 One-at-a-time scenarios (CSV)</a></li>
+            </ul>
+          </article>
+          <article>
+            <span>EXPLORE &amp; REUSE</span><h3>Map and release</h3>
+            <p>Explore the viewer, download its tile archive or visit the release deposit cited in the project papers.</p>
+            <ul>
+              <li><a href="/projects/sel-001-ireland-quality-of-life/map/">Open the interactive map</a></li>
+              <li><a download href="/assets/maps/sel-001-ireland-qoli.pmtiles">Download the vector tile archive (PMTiles)</a></li>
+              <li><a href="https://doi.org/10.5281/zenodo.25295216" rel="noopener noreferrer" target="_blank">Release deposit on Zenodo &nearr;</a></li>
+              <li><a href="https://github.com/Spatial-Evidence-Lab/spatial-evidence-lab.github.io/tree/main/projects/sel-001-ireland-quality-of-life" rel="noopener noreferrer" target="_blank">Website and map viewer code &nearr;</a></li>
+            </ul>
+          </article>
         </div>
 
         <details class="sel001-limitations">
@@ -310,14 +370,15 @@
             <article><strong>Not an official statistic</strong><p>SA-QoLI is an independently developed research index and is not endorsed by source-data providers or government bodies.</p></article>
             <article><strong>Proxy indicators</strong><p>Indicators represent selected dimensions using available data and may not capture every aspect of quality of life.</p></article>
             <article><strong>Spatial allocation</strong><p>Some inputs require geographic allocation or transformation; results inherit assumptions and uncertainty from those operations.</p></article>
-            <article><strong>Access measures</strong><p>Distance-based indicators use straight-line distances in EPSG:2157 unless specified otherwise; they do not represent route conditions or service quality.</p></article>
+            <article><strong>Access measures</strong><p>Distance-based indicators use straight-line distances from a single Small Area origin in EPSG:2157 unless specified otherwise; they do not represent route conditions or service quality.</p></article>
             <article><strong>Missing values</strong><p>Five Small Areas have no complete overall score. Missingness and partial domain coverage should be considered when comparing results.</p></article>
             <article><strong>Relative interpretation</strong><p>Scores compare places under this model and its chosen scale, weights and transformations. They should not be treated as causal effects.</p></article>
             <article><strong>Spatial clustering</strong><p>Some LISA significance tables are missing from the control workbook; do not infer cluster counts from the map alone.</p></article>
+            <article><strong>Earlier releases</strong><p>The prior URAF release is not directly comparable without a bridge analysis.</p></article>
           </div>
         </details>
 
-        <div class="sel001-repro-strip"><strong>Source documents and reuse.</strong> Project content is based on CTRL-01 (Control Workbook) and METH-01 (Methodological Specification). CTRL-01 is the authority for the frozen parameters, weights and scores; METH-01 documents the model rationale and analytical limitations. Unless otherwise stated, derived indicators, scores, statistics and maps are released under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a>; source data remain subject to their providers' terms.</div>
+        <div class="sel001-repro-strip"><strong>Source documents and reuse.</strong> Project content is based on CTRL-01 (Control Workbook) and METH-01 (Methodological Specification). CTRL-01 is the authority for the frozen parameters, weights and scores; METH-01 documents the model rationale and analytical limitations. Unless otherwise stated, derived indicators, scores, statistics and maps are released under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a> with attribution; source data remain subject to their providers' terms and third-party rights. Processing scripts are proprietary.</div>
       </section>
     </div>
   </main>
