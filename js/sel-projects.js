@@ -38,7 +38,7 @@
     let openFilter = null;
 
     const FILTERS = [
-        { key: "researchDomain", label: "Research domain", source: "projectDomains", type: "objectName" },
+        { key: "researchDomain", label: "Project category", source: "projectDomains", type: "objectName" },
         { key: "themes", label: "Theme", source: "projectThemes", type: "themeName" },
         { key: "location", label: "Location", type: "locationName" },
         { key: "geographicLevel", label: "Geographic level", type: "array" },
@@ -46,6 +46,18 @@
     ];
     const availableProjectIds = new Set(["SEL-001", "SEL-002"]);
     const featuredIds = ["SEL-001", "SEL-002"];
+    const featuredDetails = {
+        "SEL-001": {
+            stats: [["18,919", "Small Areas in scope"], ["40", "Weighted indicators"], ["7", "Domains"]],
+            note: "18,914 areas have complete overall scores; one additional indicator is used for validation.",
+            components: "Geographic analysis · Composite indicators · Spatial patterns · Cartography"
+        },
+        "SEL-002": {
+            stats: [["8,196", "Residents in Bandon BUA"], ["34", "Small Areas"], ["4", "Screening areas"]],
+            note: "22 of 34 Small Areas require more than 10 minutes' network walking access to a principal stop; eight fall within the lowest quarter of the accessibility index.",
+            components: "Network analysis · Walking service areas · GTFS · Accessibility and vulnerability indices"
+        }
+    };
 
     const escapeHTML = value => String(value ?? "")
         .replace(/&/g, "&amp;").replace(/</g, "&lt;")
@@ -107,6 +119,17 @@
     const createThemeLabels = project => themeNames(project)
         .map(theme => `<span class="project-card-theme">${escapeHTML(theme)}</span>`).join("");
 
+    const createFeaturedDetails = project => {
+        const details = featuredDetails[project.id];
+        if (!details) return "";
+        return `
+            <div class="project-featured-stats" aria-label="Project statistics">
+                ${details.stats.map(([value, label]) => `<div><strong>${escapeHTML(value)}</strong><span>${escapeHTML(label)}</span></div>`).join("")}
+            </div>
+            <p class="project-featured-note">${escapeHTML(details.note)}</p>
+            <p class="project-featured-components"><strong>Research components</strong>${escapeHTML(details.components)}</p>`;
+    };
+
     const createProjectCard = (project, featured = false) => {
         const article = document.createElement("article");
         const available = availableProjectIds.has(project.id) && Boolean(project.url);
@@ -127,6 +150,7 @@
                     <h3>${escapeHTML(project.title || "Untitled project")}</h3>
                     <div class="project-card-themes" aria-label="Themes">${createThemeLabels(project)}<span class="project-card-status">${escapeHTML(project.status || "")}</span></div>
                     ${project.summary ? `<p class="project-card-description">${escapeHTML(project.summary)}</p>` : ""}
+                    ${featured ? createFeaturedDetails(project) : ""}
                     <div class="project-card-bottom">
                         <span class="project-card-location">${escapeHTML(locationName(project))}</span>
                         <span class="project-card-link-label">${available ? 'View project <span aria-hidden="true">→</span>' : "Under construction"}</span>
