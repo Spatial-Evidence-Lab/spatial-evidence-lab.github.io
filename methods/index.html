@@ -90,19 +90,13 @@
                 How does SEL do research?
             </p>
 
-            <h1>
-                Methods
-            </h1>
-
-            <p class="methods-display">
-                From question to evidence.
-            </p>
+            <h1>Methods for understanding spatial relationships.</h1>
 
             <p class="methods-lead">
-                Spatial Evidence Lab uses structured spatial research workflows
-                to turn geographic questions into transparent, interpretable
-                evidence. Methods are selected according to the research
-                question, geography, data characteristics and analytical objective.
+                Spatial Evidence Lab applies GIS, spatial statistics, network
+                analysis and quantitative measurement to investigate geographic
+                variation. Methods are selected for the question, scale, data
+                and their limitations, with assumptions and validation documented.
             </p>
 
         </div>
@@ -152,6 +146,7 @@
                         Define the research question, evidence requirements
                         and analytical objectives.
                     </p>
+                    <p class="methods-step-output">Output: Research specification</p>
                 </div>
             </article>
 
@@ -161,9 +156,10 @@
                 <div>
                     <h3>Geography</h3>
                     <p>
-                        Establish the relevant geographic units, boundaries,
-                        spatial context and geographic inputs.
+                        Establish study boundaries, geographic units, spatial scale
+                        and reference systems.
                     </p>
+                    <p class="methods-step-output">Output: Geographic framework</p>
                 </div>
             </article>
 
@@ -173,9 +169,10 @@
                 <div>
                     <h3>Construct</h3>
                     <p>
-                        Assemble relevant datasets, boundaries and geographic
-                        inputs, documenting provenance and temporal reference.
+                        Integrate datasets, assess data quality and document
+                        provenance and temporal reference.
                     </p>
+                    <p class="methods-step-output">Output: Analytical database</p>
                 </div>
             </article>
 
@@ -188,6 +185,7 @@
                         Construct indicators, transformations and spatial models
                         suited to the research question.
                     </p>
+                    <p class="methods-step-output">Output: Analytical framework</p>
                 </div>
             </article>
 
@@ -197,9 +195,10 @@
                 <div>
                     <h3>Test</h3>
                     <p>
-                        Analyse spatial relationships, distributions, patterns,
-                        accessibility, exposure or change and assess the result.
+                        Examine distributions, relationships, sensitivity,
+                        robustness and validation.
                     </p>
+                    <p class="methods-step-output">Output: Tested analytical results</p>
                 </div>
             </article>
 
@@ -212,6 +211,7 @@
                         Communicate findings through maps, tables and documented
                         outputs, stating uncertainty, assumptions and limitations.
                     </p>
+                    <p class="methods-step-output">Output: Maps, datasets and research publications</p>
                 </div>
             </article>
 
@@ -244,7 +244,7 @@
             </div>
 
             <div class="methods-section-intro">
-                <p>SEL uses spatial, environmental, population, infrastructure and measurement methods selected according to the research question, geography, available evidence and analytical objective.</p>
+                <p>These method families provide a range of approaches; the choice depends on the research question, scale, available data and limitations.</p>
             </div>
 
         </div>
@@ -263,13 +263,11 @@
                 </p>
 
                 <ul>
-                    <li>Spatial distribution</li>
+                    <li>Spatial relationships</li>
                     <li>Proximity and distance</li>
-                    <li>Accessibility</li>
+                    <li>Buffers</li>
                     <li>Spatial joins</li>
                     <li>Overlay analysis</li>
-                    <li>Network analysis</li>
-                    <li>Geographic comparison</li>
                 </ul>
 
             </article>
@@ -279,21 +277,18 @@
 
                 <p class="methods-family-index">02</p>
 
-                <h3>Environmental &amp; land-use analysis</h3>
+                <h3>Spatial statistics</h3>
 
                 <p class="methods-family-intro">
-                    Spatial approaches to environmental conditions, land systems,
-                    climate exposure and natural hazards.
+                    Statistical approaches to spatial patterns, clustering
+                    and relationships between observations.
                 </p>
 
                 <ul>
-                    <li>Land-use / land-cover change</li>
-                    <li>Forest loss</li>
-                    <li>Environmental quality</li>
-                    <li>Climate risk</li>
-                    <li>Heat exposure</li>
-                    <li>Natural hazards</li>
-                    <li>Coastal exposure</li>
+                    <li>Kernel density estimation (KDE)</li>
+                    <li>Getis-Ord Gi*</li>
+                    <li>Moran's I</li>
+                    <li>Spatial autocorrelation</li>
                 </ul>
 
             </article>
@@ -303,20 +298,18 @@
 
                 <p class="methods-family-index">03</p>
 
-                <h3>Population &amp; socioeconomic analysis</h3>
+                <h3>Network &amp; accessibility</h3>
 
                 <p class="methods-family-intro">
-                    Analysis of the spatial distribution of people, living
-                    conditions, housing and socioeconomic characteristics.
+                    Methods for understanding movement through networks and
+                    access to services and opportunities.
                 </p>
 
                 <ul>
-                    <li>Demographic analysis</li>
-                    <li>Quality-of-life indicators</li>
-                    <li>Housing conditions</li>
-                    <li>Population vulnerability</li>
-                    <li>Socioeconomic analysis</li>
-                    <li>Spatial inequality</li>
+                    <li>Network analysis</li>
+                    <li>Service areas</li>
+                    <li>Impedance</li>
+                    <li>Accessibility indices</li>
                 </ul>
 
             </article>
@@ -326,18 +319,18 @@
 
                 <p class="methods-family-index">04</p>
 
-                <h3>Energy &amp; infrastructure analysis</h3>
+                <h3>Environmental analysis</h3>
 
                 <p class="methods-family-intro">
-                    Geographic approaches to infrastructure, renewable-energy
-                    potential and spatial suitability.
+                    Spatial approaches to environmental change, exposure,
+                    hazards and ecological conditions.
                 </p>
 
                 <ul>
-                    <li>Renewable-energy potential</li>
-                    <li>Infrastructure planning</li>
-                    <li>Spatial suitability</li>
-                    <li>Energy–housing relationships</li>
+                    <li>Land-cover change</li>
+                    <li>Climate exposure</li>
+                    <li>Hazard assessment</li>
+                    <li>Ecological indicators</li>
                 </ul>
 
             </article>
@@ -347,7 +340,27 @@
 
                 <p class="methods-family-index">05</p>
 
-                <h3>Indicators &amp; composite measures</h3>
+                <h3>Socioeconomic &amp; demographic analysis</h3>
+
+                <p class="methods-family-intro">
+                    Analysis of people, living conditions and variation
+                    between places.
+                </p>
+
+                <ul>
+                    <li>Population distributions</li>
+                    <li>Vulnerability</li>
+                    <li>Housing</li>
+                    <li>Quality-of-life indicators</li>
+                </ul>
+
+            </article>
+
+            <article class="methods-family">
+
+                <p class="methods-family-index">06</p>
+
+                <h3>Indicators &amp; composite measurement</h3>
 
                 <p class="methods-family-intro">
                     Comparative measures may combine transformed variables using
@@ -358,9 +371,8 @@
                     <li>Indicator construction</li>
                     <li>Normalisation</li>
                     <li>Weighting</li>
-                    <li>Scoring</li>
-                    <li>Composite indices</li>
-                    <li>Comparative measures</li>
+                    <li>Aggregation</li>
+                    <li>Sensitivity and robustness</li>
                 </ul>
 
             </article>
@@ -574,6 +586,41 @@
 
     </div>
 
+</section>
+
+<section class="methods-section methods-practice" id="methods-in-practice">
+    <div class="shell">
+        <div class="methods-section-head">
+            <div class="methods-section-label">
+                <span class="methods-section-number">05 ·</span> Methods in practice
+            </div>
+            <div class="methods-section-heading">
+                <h2>Research methods in context</h2>
+            </div>
+            <div class="methods-section-intro">
+                <p>Explore how methods connect to research questions and evidence in individual projects.</p>
+            </div>
+        </div>
+        <div class="methods-practice-grid">
+            <article class="methods-practice-card">
+                <span>SEL-001</span>
+                <h3>Composite indicators and spatial measurement</h3>
+                <p>Ireland Quality of Life Index</p>
+                <a href="/projects/sel-001-ireland-quality-of-life/">View project →</a>
+            </article>
+            <article class="methods-practice-card">
+                <span>SEL-002</span>
+                <h3>Network accessibility and population vulnerability</h3>
+                <p>Bandon Public Transport Accessibility</p>
+                <a href="/projects/sel-002-bandon-public-transport/">View project →</a>
+            </article>
+            <article class="methods-practice-card">
+                <span>SEL-007 · Under construction</span>
+                <h3>Land-cover change and deforestation</h3>
+                <p>This project is under construction; its methods and findings are not yet presented.</p>
+            </article>
+        </div>
+    </div>
 </section>
 
 </main>

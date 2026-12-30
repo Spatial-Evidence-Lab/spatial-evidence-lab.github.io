@@ -1351,3 +1351,50 @@
         grid-template-columns: 1fr;
     }
 }
+
+.projects-page .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.projects-page .project-card[data-project-id="SEL-001"] .project-card-domain { border-left: 4px solid #704477; padding-left: 9px; }
+.projects-page .project-card[data-project-id="SEL-002"] .project-card-domain { border-left: 4px solid #32736F; padding-left: 9px; }
+.project-featured-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+    padding: 18px 0;
+    border-block: 1px solid var(--sel-border);
+}
+.project-featured-stats div { display: grid; align-content: start; gap: 5px; }
+.project-featured-stats strong { color: var(--sel-text); font-size: 1.25rem; }
+.project-featured-stats span,
+.project-featured-note,
+.project-featured-components { color: var(--sel-body); font-size: .78rem; line-height: 1.5; }
+.project-featured-note, .project-featured-components { margin: 14px 0 0; }
+.project-featured-components strong { display: block; color: var(--sel-text); margin-bottom: 5px; }
+.projects-geography-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+    gap: 28px;
+    align-items: center;
+}
+.projects-geography-map { margin: 0; }
+.projects-geography-image { position: relative; background: #0A1820; }
+.projects-geography-image img { display: block; width: 100%; height: auto; }
+.projects-geography-marker {
+    position: absolute;
+    left: 47.9%;
+    top: 28.7%;
+    width: 12px;
+    height: 12px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: var(--sel-accent);
+    transform: translate(-50%, -50%);
+}
+.projects-geography-map figcaption { margin-top: 8px; color: var(--sel-body); font-size: .75rem; }
+.projects-geography-list { display: grid; gap: 16px; }
+.projects-geography-list a { display: grid; gap: 6px; padding: 16px; border: 1px solid var(--sel-border); color: var(--sel-text); text-decoration: none; }
+.projects-geography-list a:hover { border-color: var(--sel-accent); }
+.projects-geography-list span { color: var(--sel-body); font-size: .82rem; }
+@media (max-width: 700px) {
+    .projects-page .featured-grid, .projects-geography-layout { grid-template-columns: 1fr; }
+}
