@@ -1109,7 +1109,7 @@
     overflow: hidden;
     background:
         linear-gradient(90deg, rgba(20,47,57,.98) 0%, rgba(20,47,57,.94) 42%, rgba(20,47,57,.55) 63%, rgba(20,47,57,.12) 100%),
-        url('/media/hero-map.jpg') right center / 54% 100% no-repeat,
+        url('/media/hero-map.jpg?v=8457aae') right center / 54% 100% no-repeat,
         var(--sel-hero);
 }
 
@@ -1576,7 +1576,7 @@
         min-height: 0;
         background:
             linear-gradient(180deg, rgba(20,47,57,.97) 0%, rgba(20,47,57,.90) 62%, rgba(20,47,57,.72) 100%),
-            url('/media/hero-map.jpg') center bottom / cover no-repeat,
+            url('/media/hero-map.jpg?v=8457aae') center bottom / cover no-repeat,
             var(--sel-hero);
     }
 
