@@ -1,220 +1,356 @@
 <!doctype html>
-<html lang="en"><head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SEL-001 | Ireland Quality of Life Index | Spatial Evidence Lab</title>
-    <meta name="description" content="Small-area analysis of quality of life across Ireland, combining Census 2022 indicators into composite measures to reveal geographic differences in living conditions and wellbeing.">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEL-001 | Ireland Quality of Life Index | Spatial Evidence Lab</title>
+  <meta name="description" content="The Ireland Small Area Quality of Life Index combines 40 weighted indicators across seven domains to compare place-based conditions across Census 2022 Small Areas.">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Core CSS -->
-    <link rel="stylesheet" href="/assets/css/core/design-system.css">
-    <link rel="stylesheet" href="/assets/css/core/layout.css">
+  <link rel="stylesheet" href="/assets/css/core/design-system.css">
+  <link rel="stylesheet" href="/assets/css/core/layout.css">
+  <link rel="stylesheet" href="/assets/css/components/components.css">
+  <link rel="stylesheet" href="/assets/css/components/callouts.css">
+  <link rel="stylesheet" href="/assets/css/components/figures.css">
+  <link rel="stylesheet" href="/assets/css/core/navigation.css">
+  <link rel="stylesheet" href="/assets/css/core/footer.css">
+  <link rel="stylesheet" href="/assets/css/pages/project.css">
+  <link rel="stylesheet" href="/assets/css/core/sel-global-overrides.css">
+  <link rel="stylesheet" href="/assets/css/pages/project-sel001.css">
+</head>
 
-    <!-- Shared components -->
-    <link rel="stylesheet" href="/assets/css/components/components.css">
-    <link rel="stylesheet" href="/assets/css/components/callouts.css">
-    <link rel="stylesheet" href="/assets/css/components/figures.css">
+<body class="sel-publication sel-001-publication project-sel001" id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <!-- Global navigation and footer -->
-    <link rel="stylesheet" href="/assets/css/core/navigation.css">
-    <link rel="stylesheet" href="/assets/css/core/footer.css">
-
-    <!-- Page CSS -->
-    <link rel="stylesheet" href="/assets/css/pages/project.css">
-    <link rel="stylesheet" href="/assets/css/core/sel-global-overrides.css">
-</head><body class="project-page"><a class="skip-link" href="#main-content">Skip to content</a><header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="shell nav-wrap">
-
-        <a class="wordmark" href="/" aria-label="Spatial Evidence Lab home">
-            <img
-                src="/media/branding/logo.png"
-                alt=""
-                class="wordmark-logo"
-            >
-            <span class="wordmark-name">Spatial Evidence Lab</span>
-        </a>
-
-        <button
-            class="menu-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="site-nav"
-        >
-            Menu
-        </button>
-
-        <nav
-            id="site-nav"
-            class="site-nav"
-            aria-label="Primary navigation"
-        >
-            <a href="/">Home</a>
-            <a href="/projects/" class="active" aria-current="page">Projects</a>
-            <a href="/methods/">Methods</a>
-            <a href="/data/">Data</a>
-            <a href="/about/">About</a>
-            <a
-                class="nav-cta"
-                href="https://github.com/Spatial-Evidence-Lab"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                GitHub ↗
-            </a>
-        </nav>
-
+      <a aria-label="Spatial Evidence Lab home" class="wordmark" href="/">
+        <img alt="" class="wordmark-logo" decoding="async" src="/media/branding/logo.png">
+        <span class="wordmark-name">Spatial Evidence Lab</span>
+      </a>
+      <nav aria-label="Primary navigation" class="site-nav" id="site-nav">
+        <a href="/">Home</a>
+        <a aria-current="page" class="active" href="/projects/">Projects</a>
+        <a href="/methods/">Methods</a>
+        <a href="/data/">Data</a>
+        <a href="/about/">About</a>
+        <a class="nav-cta" href="https://github.com/Spatial-Evidence-Lab" rel="noopener noreferrer" target="_blank">GitHub &nearr;</a>
+      </nav>
     </div>
-</header>
-<nav class="project-toc" aria-label="Project sections"><div class="shell project-toc-inner"><a href="#overview">Overview</a><a href="#study-area">Study area</a><a href="#method">Method</a><a href="#data">Data</a><a href="#evidence">Evidence</a><a href="#findings">Findings</a><a href="#outputs">Outputs</a><a href="#limitations">Interpretation</a><a href="#reproducibility">Reproducibility</a></div></nav>
-<main id="main-content">
-<section class="project-hero"><div class="shell project-hero-grid"><div><p class="project-kicker">SEL-001 · PUBLISHED · PEOPLE & QUALITY OF LIFE</p><h1>Ireland Quality of Life Index</h1>
-<p class="project-hero-display">Small-area spatial index of quality of life.</p><p class="project-lede">Small-area analysis of quality of life across Ireland, combining Census 2022 indicators into composite measures to reveal geographic differences in living conditions and wellbeing.</p><div class="project-metadata-grid" aria-label="Project metadata">
-<div class="project-metadata-item"><span>Location</span><strong>Ireland</strong></div>
-<div class="project-metadata-item"><span>Geographic type</span><strong>National</strong></div>
-<div class="project-metadata-item"><span>Analytical scale</span><strong>Small Area</strong></div>
-<div class="project-metadata-item"><span>Research domain</span><strong>People &amp; Quality of Life</strong></div>
-<div class="project-metadata-item"><span>Subtheme</span><strong>Quality of Life</strong></div>
-<div class="project-metadata-item"><span>Status</span><strong>Published</strong></div>
-</div><div class="project-actions"><a class="button button-light" href="#evidence">Explore evidence ↓</a></div></div><div class="project-hero-image"><img src="/assets/projects/SEL-001.jpg" alt="Ireland Quality of Life Index project visual"><span class="project-image-label">SEL-001 · PUBLISHED RESEARCH</span></div></div><div class="shell project-stats"><div class="project-stat"><strong>18,919</strong><span>Small Areas</span></div><div class="project-stat"><strong>35</strong><span>Indicators</span></div><div class="project-stat"><strong>7</strong><span>QOL themes</span></div><div class="project-stat"><strong>0–100</strong><span>Index scale</span></div></div></section>
-<section id="overview" class="project-section alt"><div class="shell"><div class="project-section-head"><div><p class="project-number">01 · Overview</p><h2>Research in context.</em></h2></div><p class="project-intro">Small-area analysis of quality of life across Ireland, combining Census 2022 indicators into composite measures to reveal geographic differences in living conditions and wellbeing.</p></div><div class="project-grid-2"><article class="project-card"><span class="project-card-num">RQ01</span><h3>How does quality of life vary between Ireland’s Small Areas?</h3><p>Documented as part of the project evidence workflow.</p></article><article class="project-card"><span class="project-card-num">RQ02</span><h3>How do different QOL themes contribute to the overall index?</h3><p>Documented as part of the project evidence workflow.</p></article><article class="project-card"><span class="project-card-num">RQ03</span><h3>Where do strong and weak outcomes cluster spatially?</h3><p>Documented as part of the project evidence workflow.</p></article></div></div></section>
-<section id="study-area" class="project-section"><div class="shell"><div class="project-section-head"><div><p class="project-number">02 · Study area</p><h2>The geography of the study.</em></h2></div><p class="project-intro">The analytical geography is the Census Small Area, providing a consistent national spatial fabric for comparing place-based conditions. Results are intended for spatial comparison rather than as individual-level measures.</p></div><div class="metric-list"><div><strong>Small Areas</strong><span>Geography</span></div><div><strong>Republic of Ireland</strong><span>Coverage</span></div><div><strong>18,919</strong><span>Spatial units</span></div><div><strong>0–100</strong><span>Index</span></div></div></div></section>
-<section id="method" class="project-section dark"><div class="shell"><div class="project-section-head"><div><p class="project-number">03 · Method</p><h2>From data to evidence.</em></h2></div><p class="project-intro">The production pipeline converts source data into comparable indicator scores, applies contextual adjustment, calculates weighted indicator scores, aggregates indicators into seven QOL themes and produces the final Small Area QOL Index.</p></div><div class="workflow"><div class="workflow-step"><b>01</b><strong>35 indicators</strong></div><div class="workflow-step"><b>02</b><strong>Normalised indicator scores</strong></div><div class="workflow-step"><b>03</b><strong>URAF / contextual adjustment</strong></div><div class="workflow-step"><b>04</b><strong>Weighted indicator scores</strong></div><div class="workflow-step"><b>05</b><strong>7 QOL themes</strong></div><div class="workflow-step"><b>06</b><strong>Small Area QOL Index</strong></div><div class="workflow-step"><b>07</b><strong>18,919 Small Areas</strong></div></div><div class="project-grid-3" style="margin-top:34px"><article class="project-card"><span class="project-card-num">01</span><h3>Community</h3><p>Community infrastructure, amenities and social connection.</p></article><article class="project-card"><span class="project-card-num">02</span><h3>Environment</h3><p>Blue space, green space and natural heritage accessibility.</p></article><article class="project-card"><span class="project-card-num">03</span><h3>Health</h3><p>Healthcare accessibility and wellbeing indicators.</p></article><article class="project-card"><span class="project-card-num">04</span><h3>Housing</h3><p>Housing affordability, quality and residential security.</p></article><article class="project-card"><span class="project-card-num">05</span><h3>Mobility</h3><p>Public transport, commuting and transport accessibility.</p></article><article class="project-card"><span class="project-card-num">06</span><h3>Socioeconomic</h3><p>Income, education, deprivation and employment.</p></article><article class="project-card"><span class="project-card-num">07</span><h3>Walkability</h3><p>Street connectivity and the pedestrian environment.</p></article></div></div></section>
-<section id="data" class="project-section"><div class="shell"><div class="project-section-head"><div><p class="project-number">04 · Data & sources</p><h2>The evidence base.</em></h2></div><p class="project-intro">Sources are documented according to dataset, geography, temporal coverage and processing role. Where data are not yet published, this page identifies the evidence category rather than implying a public download.</p></div><div class="project-grid-3"><article class="project-card"><span class="project-card-num">01</span><h3>CSO Census 2022</h3><p>Core demographic and socioeconomic evidence at Small Area level.</p></article><article class="project-card"><span class="project-card-num">02</span><h3>National geospatial datasets</h3><p>Geographic context, access and environmental measures.</p></article><article class="project-card"><span class="project-card-num">03</span><h3>Thematic source datasets</h3><p>Health, housing, environment, education, community and mobility evidence.</p></article><article class="project-card"><span class="project-card-num">04</span><h3>Spatial processing</h3><p>Documented transformations, joins, normalisation and aggregation.</p></article></div></div></section>
-<section id="evidence" class="project-section alt">
-  <div class="shell">
-    <div class="project-section-head">
-      <div><p class="project-number">05 · Evidence</p><h2>Maps that show the pattern.</h2></div>
-      <p class="project-intro">Explore the Small Area Quality of Life Index interactively. Use the standalone map for a larger view and the full set of map controls.</p>
+  </header>
+
+  <nav aria-label="SEL-001 section navigation" class="sel001-evidence-nav">
+    <div class="sel001-evidence-nav-inner">
+      <span class="sel001-evidence-nav-label">EVIDENCE NAVIGATOR</span>
+      <div class="sel001-evidence-nav-links">
+        <a href="#overview">01 Overview</a>
+        <a href="#study-area">02 Study area</a>
+        <a href="#evidence">03 Evidence</a>
+        <a href="#methodology">04 Methodology</a>
+        <a href="#map-atlas">05 Map atlas</a>
+        <a href="#findings">06 Findings</a>
+        <a href="#contribution">07 Contribution</a>
+        <a href="#outputs">08 Outputs</a>
+      </div>
     </div>
-    <div class="map-grid">
-      <article class="map-card interactive-map-card">
-        <div class="interactive-map-frame">
-          <iframe
-            src="/projects/sel-001-ireland-quality-of-life/map/"
-            title="Interactive Small Area Quality of Life Index map for Ireland"
-            loading="lazy"
-          ></iframe>
+  </nav>
+
+  <main class="publication-layout publication-shell" id="main-content">
+    <section aria-labelledby="project-title" class="publication-hero sel001-hero">
+      <div class="sel-shell">
+        <div class="publication-hero-grid">
+          <div class="publication-hero-copy">
+            <p class="publication-kicker">SEL-001 &middot; PEOPLE &amp; QUALITY OF LIFE</p>
+            <h1 id="project-title">Ireland Quality of Life Index</h1>
+            <p class="publication-lede">How do quality-of-life conditions vary from place to place across Ireland?</p>
+            <p class="sel001-hero-meta">Republic of Ireland &middot; Census 2022 Small Areas &middot; Seven domains</p>
+            <div class="publication-actions">
+              <a class="button button-primary sel-button sel-button-dark" href="#map-atlas">Explore the interactive map</a>
+              <a class="button button-secondary sel-button sel-button-download" href="#methodology">Read the methodology</a>
+            </div>
+          </div>
+          <figure class="publication-hero-media sel001-hero-map">
+            <img alt="Ireland Quality of Life Index project visual" decoding="async" fetchpriority="high" src="/assets/projects/SEL-001.jpg">
+          </figure>
         </div>
-        <div class="map-body">
-          <span class="map-id">MAP 1.01</span>
-          <h3>Small Area Quality of Life Index</h3>
-          <p>Explore the overall index and its component themes across Ireland.</p>
-          <p><a class="button button-light" href="/projects/sel-001-ireland-quality-of-life/map/" target="_blank" rel="noopener noreferrer">Open the interactive map ↗</a></p>
-          <p>Index data and visualisation © Spatial Evidence Lab, CC BY 4.0. Basemap and search services are provided by their respective providers.</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-<section id="findings" class="project-section"><div class="shell"><div class="project-section-head"><div><p class="project-number">06 · Findings</p><h2>What the evidence shows.</em></h2></div><p class="project-intro">Findings are stated as analytical observations. They should not be read as causal claims unless the underlying design supports causal inference.</p></div><article class="finding"><span class="finding-num">01</span><h3>35 indicators → seven themes</h3><p>The current index architecture turns 35 individual measures into seven thematic dimensions before the final composite score.</p></article><article class="finding"><span class="finding-num">02</span><h3>Small-area comparison</h3><p>The Small Area geography allows local variation to be examined beneath national and administrative averages.</p></article><article class="finding"><span class="finding-num">03</span><h3>Multidimensional evidence</h3><p>The index is designed to show that quality of life is a combination of different spatial conditions rather than a single observable attribute.</p></article></div></section>
-<section id="outputs" class="project-section"><div class="shell"><div class="project-section-head"><div><p class="project-number">07 · Outputs</p><h2>Evidence you can inspect.</em></h2></div><p class="project-intro">The project output structure separates the research narrative from the underlying maps, data, documentation and code.</p></div><div class="project-output"><div><b>Project page</b><span>Public research narrative and methodology</span></div><a class="button button-light" href="#overview">Open page ↑</a></div></div></section>
-<section id="limitations" class="project-section"><div class="shell"><div class="project-section-head"><div><p class="project-number">08 · Interpretation</p><h2>Use the evidence with context.</em></h2></div><p class="project-intro">Spatial analysis is a decision-support tool. Results depend on data quality, geographic scale, temporal coverage and modelling assumptions.</p></div><div class="project-note"><strong>Interpretation principle.</strong> This project should be used as evidence for further investigation, comparison and monitoring. It should not substitute for local knowledge, detailed site assessment or stakeholder engagement.</div></div></section>
-<section id="reproducibility" class="project-section alt"><div class="shell"><div class="project-section-head"><div><p class="project-number">09 · Reproducibility</p><h2>Built to be revisited.</em></h2></div><p class="project-intro">The analytical workflow is designed so that inputs, transformations and outputs can be reviewed and rerun as source data and methods evolve.</p></div><div class="project-grid-3"><article class="project-card"><span class="project-card-num">SOFTWARE</span><h3>GIS & spatial analysis</h3><p>GIS-based spatial processing, cartography and analytical modelling.</p></article><article class="project-card"><span class="project-card-num">DATA</span><h3>Documented inputs</h3><p>Source datasets, geography and temporal reference should be recorded alongside each output.</p></article><article class="project-card"><span class="project-card-num">REPOSITORY</span><h3>Open project structure</h3><p>Code and documentation are maintained as part of the Spatial Evidence Lab repository.</p></article></div></div></section>
-<section class="project-section"><div class="shell"><div class="project-section-head"><div><p class="project-number">10 · Related research</p><h2>Explore the portfolio.</em></h2></div><p class="project-intro">Connect this analysis to related SEL projects using the same research and evidence framework.</p></div><div class="project-related"><a class="related-card" href="/projects/sel-001-ireland-quality-of-life/"><img src="/assets/projects/SEL-001.jpg" alt="Ireland Quality of Life Index" loading="lazy"><div><small>SEL-001</small><h3>Ireland Quality of Life Index</h3></div></a><a class="related-card" href="/projects/sel-002-bandon-public-transport/"><img src="/assets/projects/SEL-002.jpg" alt="Bandon Public Transport Accessibility" loading="lazy"><div><small>SEL-002</small><h3>Bandon Public Transport Accessibility</h3></div></a><a class="related-card" href="/projects/sel-003-west-cork-public-transport/"><img src="/assets/projects/SEL-003.jpg" alt="West Cork Public Transport Accessibility" loading="lazy"><div><small>SEL-003</small><h3>West Cork Public Transport Accessibility</h3></div></a></div></div></section>
-</main><footer class="site-footer">
 
+        <div aria-label="Project headline statistics" class="sel001-stat-strip">
+          <div class="sel001-stat">
+            <strong>18,919</strong>
+            <span>Small Areas in scope</span>
+          </div>
+          <div class="sel001-stat">
+            <strong>18,914</strong>
+            <span>Complete QoLI scores</span>
+          </div>
+          <div class="sel001-stat">
+            <strong>40</strong>
+            <span>Weighted indicators</span>
+          </div>
+          <div class="sel001-stat">
+            <strong>7</strong>
+            <span>Quality-of-life domains</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="publication-main">
+      <section aria-labelledby="overview-title" class="publication-section sel001-section" id="overview">
+        <div class="publication-section-head sel001-section-head">
+          <div>
+            <p class="publication-number">01 &middot; OVERVIEW</p>
+            <h2 id="overview-title">Quality of life as a spatial evidence question.</h2>
+          </div>
+          <p class="publication-intro">The Small Area Quality of Life Index (SA-QoLI) brings multiple place-based conditions into a consistent national framework. It supports comparison across areas and domains; it is not a measure of any individual's wellbeing.</p>
+        </div>
+
+        <div class="sel001-overview-grid">
+          <div class="sel001-overview-copy">
+            <p>The model combines indicator scores into seven weighted domains and an overall index. Looking at the components alongside the composite helps show which dimensions contribute to the differences between places.</p>
+            <div class="sel001-principal-finding">
+              <span>INDEX SUMMARY</span>
+              <p>For the 18,914 Small Areas with complete overall scores, the control workbook reports a mean QoLI of 55.247 and a median of 56.162 on the 0&ndash;100 scale.</p>
+            </div>
+          </div>
+          <div class="sel001-overview-cards">
+            <article class="sel001-visual-card">
+              <span>SPATIAL UNIT</span>
+              <strong>Census Small Area</strong>
+              <p>A consistent national geography for place-based comparison.</p>
+            </article>
+            <article class="sel001-visual-card">
+              <span>MODEL STRUCTURE</span>
+              <strong>40 + 1</strong>
+              <p>Forty weighted indicators and one zero-weight validation measure.</p>
+            </article>
+            <article class="sel001-visual-card">
+              <span>INTERPRETATION</span>
+              <strong>Comparative</strong>
+              <p>Area-level model outputs, not individual or official statistics.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="study-area-title" class="publication-section sel001-section sel001-section-dark" id="study-area">
+        <div class="publication-section-head sel001-section-head">
+          <div>
+            <p class="publication-number">02 &middot; STUDY AREA</p>
+            <h2 id="study-area-title">A national comparison at Small Area scale.</h2>
+          </div>
+          <p class="publication-intro">The analysis covers the Republic of Ireland using 18,919 Census Small Areas. Five areas do not have a complete overall QoLI score; partial domain scores are available for all 18,919 areas.</p>
+        </div>
+
+        <div class="sel001-metric-grid">
+          <article><span>GEOGRAPHIC COVERAGE</span><strong>Republic of Ireland</strong><p>National analysis.</p></article>
+          <article><span>REPORTING UNIT</span><strong>18,919</strong><p>Census 2022 Small Areas.</p></article>
+          <article><span>COMPLETE OVERALL SCORE</span><strong>18,914</strong><p>Five areas are unscored under the complete-case rule.</p></article>
+          <article><span>PARTIAL DOMAIN COVERAGE</span><strong>18,919</strong><p>Domain scores can use available indicators.</p></article>
+        </div>
+        <div class="sel001-note"><strong>Geographic interpretation.</strong> Small Area values describe the modelled conditions of places. They should not be assigned to every person living in an area or used to infer individual outcomes.</div>
+      </section>
+
+      <section aria-labelledby="evidence-title" class="publication-section sel001-section" id="evidence">
+        <div class="publication-section-head sel001-section-head">
+          <div>
+            <p class="publication-number">03 &middot; EVIDENCE</p>
+            <h2 id="evidence-title">Seven domains. One composite index.</h2>
+          </div>
+          <p class="publication-intro">The control workbook registers 41 indicator rows. Forty contribute to the index and sum to 100% of the total indicator weight; SEC-02, the Pobal HP Index, is retained at zero weight for validation.</p>
+        </div>
+
+        <div class="sel001-domain-grid">
+          <article data-domain="soc"><span>SOC &middot; SOCIAL &amp; COMMUNITY</span><strong>12.30%</strong><p>Social and community conditions.</p></article>
+          <article data-domain="env"><span>ENV &middot; ENVIRONMENT</span><strong>10.95%</strong><p>Environmental quality and access.</p></article>
+          <article data-domain="hea"><span>HEA &middot; HEALTH</span><strong>21.05%</strong><p>Health and healthcare conditions.</p></article>
+          <article data-domain="hou"><span>HOU &middot; HOUSING</span><strong>18.45%</strong><p>Housing conditions and affordability.</p></article>
+          <article data-domain="mob"><span>MOB &middot; MOBILITY</span><strong>13.95%</strong><p>Transport and mobility conditions.</p></article>
+          <article data-domain="sec"><span>SEC &middot; SOCIOECONOMIC</span><strong>17.35%</strong><p>Socioeconomic circumstances.</p></article>
+          <article data-domain="wlk"><span>WLK &middot; WALKABILITY</span><strong>5.95%</strong><p>Street and pedestrian environment.</p></article>
+        </div>
+
+        <div class="sel001-source-block">
+          <div class="sel001-subsection-heading">
+            <p class="eyebrow">DATA PROVENANCE</p>
+            <h3>Documented inputs and analytical roles.</h3>
+          </div>
+          <div class="sel001-source-grid">
+            <article><span>01 &middot; PEOPLE</span><h4>CSO Census 2022</h4><p>Small Area population and socioeconomic measures used by the indicator model.</p></article>
+            <article><span>02 &middot; CONTEXT</span><h4>National and open geospatial sources</h4><p>Indicator-specific sources include CSO, EPA, NTA, Pobal, Tailte &Eacute;ireann and OpenStreetMap.</p></article>
+            <article><span>03 &middot; VALIDATION</span><h4>Pobal HP Index</h4><p>SEC-02 is shown for comparison and validation only; it has no weight in the QoLI.</p></article>
+          </div>
+          <p class="sel001-source-note">CTRL-01 documents source providers, indicator definitions, temporal coverage, processing and weights.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="methodology-title" class="publication-section sel001-section sel001-section-dark" id="methodology">
+        <div class="publication-section-head sel001-section-head">
+          <div>
+            <p class="publication-number">04 &middot; METHODOLOGY</p>
+            <h2 id="methodology-title">From source measures to comparable scores.</h2>
+          </div>
+          <p class="publication-intro">METH-01 specifies the scoring functions and spatial processing. CTRL-01 freezes the indicator parameters, weights and final scores used in this release.</p>
+        </div>
+
+        <div aria-label="SA-QoLI analytical workflow" class="sel001-method-flow">
+          <article><span>01</span><strong>Assemble evidence</strong><p>Match documented source data to Census Small Areas.</p></article>
+          <article><span>02</span><strong>Score indicators</strong><p>Apply indicator-specific transformations and direction rules.</p></article>
+          <article><span>03</span><strong>Weight components</strong><p>Combine the 40 contributing measures under the fixed weight scheme.</p></article>
+          <article><span>04</span><strong>Aggregate domains</strong><p>Produce seven domain scores and the overall QoLI.</p></article>
+        </div>
+
+        <div class="sel001-method-details">
+          <article>
+            <span>WEIGHTING</span>
+            <strong>40 weighted indicators</strong>
+            <p>Indicator weights sum to 100%. SEC-02 (Pobal HP Index) is a zero-weight validation field and does not affect the composite.</p>
+          </article>
+          <article>
+            <span>MISSINGNESS</span>
+            <strong>Complete-case overall score</strong>
+            <p>The overall index is reported only where the required weighted inputs are complete. Partial domain scores are calculated from available indicators.</p>
+          </article>
+          <article>
+            <span>SPATIAL ADJUSTMENT</span>
+            <strong>No urban&ndash;rural score adjustment</strong>
+            <p>The finalized model does not apply a settlement-class or URAF adjustment to QoLI scores.</p>
+          </article>
+        </div>
+
+        <div class="sel001-method-guardrail"><strong>Model status.</strong> Parameters, weights and scores are frozen in CTRL-01. SOC-07 uses k=47.6, WLK-03 is corrected, and WLK-04 uses OSM land-use built-up area. These are release-specific choices documented for reproducibility, not universal assumptions.</div>
+      </section>
+
+      <section aria-labelledby="map-title" class="publication-section sel001-section sel001-section-dark" id="map-atlas">
+        <div class="publication-section-head sel001-section-head">
+          <div>
+            <p class="publication-number">05 &middot; MAP ATLAS</p>
+            <h2 id="map-title">Explore the index across Ireland.</h2>
+          </div>
+          <p class="publication-intro">Use the map viewer to switch between the overall QoLI, domain scores and indicator measures, filter by score range, search for places and inspect Small Area details.</p>
+        </div>
+
+        <div class="sel001-map-panel">
+          <div class="interactive-map-frame">
+            <iframe
+              allow="fullscreen"
+              loading="lazy"
+              src="/projects/sel-001-ireland-quality-of-life/map/"
+              title="Interactive Ireland Small Area Quality of Life Index map"
+            ></iframe>
+          </div>
+          <div class="sel001-map-caption">
+            <div>
+              <span>INTERACTIVE SMALL AREA VIEWER</span>
+              <h3>SA-QoLI &middot; Census 2022 geography</h3>
+              <p>Scores are comparative and area-level. The map's Pobal HP Index layer is for validation only and does not contribute to the index.</p>
+            </div>
+            <a class="sel-button sel-button-dark" href="/projects/sel-001-ireland-quality-of-life/map/" rel="noopener noreferrer" target="_blank">Open map in a new tab &nearr;</a>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="findings-title" class="publication-section sel001-section" id="findings">
+        <div class="publication-section-head sel001-section-head">
+          <div>
+            <p class="publication-number">06 &middot; FINDINGS</p>
+            <h2 id="findings-title">What the model describes.</h2>
+          </div>
+          <p class="publication-intro">These summary observations describe the frozen release and should be read alongside the component indicators, model assumptions and geographic scale.</p>
+        </div>
+
+        <div class="sel001-findings-grid">
+          <article><span>01 &middot; OVERALL DISTRIBUTION</span><h3>Scores centre in the middle of the scale.</h3><p>Across 18,914 complete-case Small Areas, the reported mean is 55.247 and median is 56.162 on a 0&ndash;100 scale.</p></article>
+          <article><span>02 &middot; SETTLEMENT CONTEXT</span><h3>Grouped means differ by settlement class.</h3><p>CTRL-01 reports mean scores of 62.5 for cities, 61.0 for satellite urban towns, 56.4 for independent towns, 49.7 for high rural, 46.5 for moderate rural and 43.4 for highly rural areas.</p></article>
+          <article><span>03 &middot; DOMAIN WEIGHTS</span><h3>Health has the largest domain weight.</h3><p>Health contributes 21.05%, followed by housing at 18.45% and socioeconomic conditions at 17.35%. These are model weights, not estimates of causal importance.</p></article>
+          <article><span>04 &middot; COVERAGE</span><h3>Five areas lack a full composite.</h3><p>Complete-case scoring covers 18,914 of 18,919 Small Areas. Partial domain scores are available for all areas, with missingness retained as a limitation rather than hidden by reweighting.</p></article>
+        </div>
+
+        <div class="sel001-muted-note"><strong>Spatial statistics.</strong> CTRL-01 notes that LISA significance tables for some atlas outputs are absent. Cluster-significance counts are therefore not reported here.</div>
+      </section>
+
+      <section aria-labelledby="contribution-title" class="publication-section sel001-section sel001-section-dark" id="contribution">
+        <div class="publication-section-head sel001-section-head">
+          <div>
+            <p class="publication-number">07 &middot; RESEARCH CONTRIBUTION</p>
+            <h2 id="contribution-title">A transparent national evidence framework.</h2>
+          </div>
+          <p class="publication-intro">SA-QoLI makes its value through a documented chain from source indicators to domain and composite scores, while keeping scope and interpretation limits visible.</p>
+        </div>
+
+        <div class="sel001-contribution-grid">
+          <article><span>COMPARISON</span><h3>Consistent spatial units</h3><p>Census Small Areas provide a common geography for comparing place-based conditions across the Republic of Ireland.</p></article>
+          <article><span>COMPOSITION</span><h3>Seven visible dimensions</h3><p>Domain scores let users inspect the component evidence instead of treating the overall index as a complete explanation.</p></article>
+          <article><span>REPRODUCIBILITY</span><h3>Frozen analytical choices</h3><p>CTRL-01 records the release parameters and weights; METH-01 explains scoring, allocation, shrinkage and limitations.</p></article>
+        </div>
+      </section>
+
+      <section aria-labelledby="outputs-title" class="publication-section sel001-section" id="outputs">
+        <div class="publication-section-head sel001-section-head">
+          <div>
+            <p class="publication-number">08 &middot; OUTPUTS</p>
+            <h2 id="outputs-title">Explore the evidence package.</h2>
+          </div>
+          <p class="publication-intro">The project page presents the model and interpretation guidance alongside the interactive map and its published tile archive.</p>
+        </div>
+
+        <div class="sel001-output-grid">
+          <article><span>EXPLORE</span><h3>Interactive map</h3><p>Inspect overall, domain and indicator scores by Small Area.</p><a href="/projects/sel-001-ireland-quality-of-life/map/">Open the map &rarr;</a></article>
+          <article><span>MAP DATA</span><h3>Vector tile archive</h3><p>PMTiles archive used by the interactive viewer.</p><a download href="/assets/maps/sel-001-ireland-qoli.pmtiles">Download the map archive &darr;</a></article>
+          <article><span>RESEARCH CODE</span><h3>Project repository</h3><p>Browse the project page, map viewer and supporting site code.</p><a href="https://github.com/Spatial-Evidence-Lab/spatial-evidence-lab.github.io/tree/main/projects/sel-001-ireland-quality-of-life" rel="noopener noreferrer" target="_blank">View SEL-001 files &nearr;</a></article>
+        </div>
+
+        <details class="sel001-limitations">
+          <summary>Methods, limitations and responsible interpretation</summary>
+          <div class="sel001-limitations-grid">
+            <article><strong>Area-level index</strong><p>QoLI describes modelled conditions at Small Area scale. It is not a measure of individual happiness, wellbeing or lived experience.</p></article>
+            <article><strong>Not an official statistic</strong><p>SA-QoLI is an independently developed research index and is not endorsed by source-data providers or government bodies.</p></article>
+            <article><strong>Proxy indicators</strong><p>Indicators represent selected dimensions using available data and may not capture every aspect of quality of life.</p></article>
+            <article><strong>Spatial allocation</strong><p>Some inputs require geographic allocation or transformation; results inherit assumptions and uncertainty from those operations.</p></article>
+            <article><strong>Access measures</strong><p>Distance-based indicators use straight-line distances in EPSG:2157 unless specified otherwise; they do not represent route conditions or service quality.</p></article>
+            <article><strong>Missing values</strong><p>Five Small Areas have no complete overall score. Missingness and partial domain coverage should be considered when comparing results.</p></article>
+            <article><strong>Relative interpretation</strong><p>Scores compare places under this model and its chosen scale, weights and transformations. They should not be treated as causal effects.</p></article>
+            <article><strong>Spatial clustering</strong><p>Some LISA significance tables are missing from the control workbook; do not infer cluster counts from the map alone.</p></article>
+          </div>
+        </details>
+
+        <div class="sel001-repro-strip"><strong>Source documents and reuse.</strong> Project content is based on CTRL-01 (Control Workbook) and METH-01 (Methodological Specification). CTRL-01 is the authority for the frozen parameters, weights and scores; METH-01 documents the model rationale and analytical limitations. Unless otherwise stated, derived indicators, scores, statistics and maps are released under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a>; source data remain subject to their providers' terms.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
     <div class="footer-grid">
-
-        <div class="footer-brand-column">
-
-            <div class="footer-brand-lockup">
-
-                <img
-                    src="/media/branding/logo.png"
-                    alt="Spatial Evidence Lab"
-                    class="footer-logo"
-                >
-
-                <span class="footer-brand">
-                    Spatial Evidence Lab
-                </span>
-
-            </div>
-
-            <p class="footer-description">
-                Independent geospatial research using GIS, spatial analytics
-                and geographic evidence to understand places and the people
-                who live in them.
-            </p>
-
+      <div class="footer-brand-column">
+        <div class="footer-brand-lockup">
+          <img alt="Spatial Evidence Lab" class="footer-logo" decoding="async" loading="lazy" src="/media/branding/logo.png">
+          <span class="footer-brand">Spatial Evidence Lab</span>
         </div>
-
-
-        <div class="footer-links">
-
-            <div class="footer-link-group">
-
-                <b>Site</b>
-
-                <a href="/projects/">Projects</a>
-                <a href="/methods/">Methods</a>
-                <a href="/data/">Data</a>
-                <a href="/about/">About</a>
-
-            </div>
-
-
-            <div class="footer-link-group">
-
-                <b>Research &amp; Connect</b>
-
-                <a
-                    href="https://github.com/Spatial-Evidence-Lab"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    GitHub ↗
-                </a>
-
-                <a
-                    href="https://www.linkedin.com/in/jose-f-ireland/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    LinkedIn ↗
-                </a>
-
-                <a
-                    href="https://zenodo.org/records/20753309"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Zenodo ↗
-                </a>
-
-                <a
-                    href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.20753309"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    OpenAIRE ↗
-                </a>
-
-            </div>
-
+        <p class="footer-description">Independent geospatial research using GIS, spatial analytics and geographic evidence to understand places and the people who live in them.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-link-group">
+          <b>Site</b>
+          <a href="/projects/">Projects</a>
+          <a href="/methods/">Methods</a>
+          <a href="/data/">Data</a>
+          <a href="/about/">About</a>
         </div>
-
+        <div class="footer-link-group">
+          <b>Research &amp; Connect</b>
+          <a href="https://github.com/Spatial-Evidence-Lab" rel="noopener noreferrer" target="_blank">GitHub &nearr;</a>
+          <a href="https://www.linkedin.com/in/jose-f-ireland/" rel="noopener noreferrer" target="_blank">LinkedIn &nearr;</a>
+        </div>
+      </div>
     </div>
-
-
     <div class="footer-bottom">
-<a
-            class="footer-top-link"
-            href="#top"
-            aria-label="Back to top"
-        >
-            Back to top ↑
-        </a>
-
-        <span class="footer-tagline">
-            Independent geospatial research
-        </span>
-
+      <a aria-label="Back to top" class="footer-top-link" href="#top">Back to top &uarr;</a>
     </div>
+  </footer>
 
-</footer>
-<script src="/js/core.js"></script>
-</body></html>
+  <script src="/js/core.js"></script>
+</body>
+</html>
