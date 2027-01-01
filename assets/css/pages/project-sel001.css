@@ -101,7 +101,8 @@ body.project-sel001 .sel001-hero-map img {
   width: 100%;
   height: 100%;
   min-height: 320px;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
 }
 
 body.project-sel001 .sel001-stat-strip {
@@ -512,6 +513,171 @@ body.project-sel001 .sel001-findings-grid article > span {
   color: var(--sel-accent-soft);
 }
 
+body.project-sel001 .sel001-findings-lead {
+  margin: clamp(30px, 4vw, 48px) 0 18px;
+}
+
+body.project-sel001 .sel001-findings-lead h3,
+body.project-sel001 .sel001-using-results h3 {
+  margin: 0;
+  color: var(--sel-text);
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.4;
+}
+
+body.project-sel001 .sel001-findings-lead p {
+  max-width: 760px;
+  margin: 8px 0 0;
+  color: var(--sel-body);
+  font-size: .82rem;
+  line-height: 1.65;
+}
+
+body.project-sel001 .sel001-chart {
+  --chart-label-width: 34%;
+  --chart-value-width: 44px;
+  position: relative;
+  margin: 0;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid var(--sel-border);
+  background: var(--sel001-card);
+}
+
+body.project-sel001 .sel001-chart h4 {
+  margin: 0 0 24px;
+  color: var(--sel-text);
+  font-size: clamp(.95rem, 1.3vw, 1.15rem);
+  line-height: 1.4;
+}
+
+body.project-sel001 .sel001-bar-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.project-sel001 .sel001-bar-list li {
+  display: grid;
+  grid-template-columns: minmax(0, var(--chart-label-width)) minmax(0, 1fr) var(--chart-value-width);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+body.project-sel001 .sel001-bar-label {
+  color: var(--sel-text-soft);
+  font-size: .72rem;
+  line-height: 1.35;
+  text-align: right;
+}
+
+body.project-sel001 .sel001-bar-track {
+  position: relative;
+  display: block;
+  height: 23px;
+  background: rgba(255, 255, 255, .055);
+}
+
+body.project-sel001 .sel001-bar {
+  position: absolute;
+  inset: 0 auto 0 var(--bar-start, 0%);
+  width: var(--bar-width);
+  background: #1763a5;
+}
+
+body.project-sel001 .sel001-bar-track::after {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  left: var(--mean-position);
+  border-left: 2px dashed rgba(255, 255, 255, .8);
+  content: "";
+}
+
+body.project-sel001 .sel001-settlement-bars .sel001-bar-track {
+  --mean-position: 73.67%;
+}
+
+body.project-sel001 .sel001-county-bars .sel001-bar-track {
+  --mean-position: 47.66%;
+}
+
+body.project-sel001 .sel001-bar-urban-light { background: #67acd0; }
+body.project-sel001 .sel001-bar-rural-light { background: #fb8c3d; }
+body.project-sel001 .sel001-bar-rural { background: #e85a12; }
+body.project-sel001 .sel001-bar-rural-dark { background: #ad3b05; }
+body.project-sel001 .sel001-county-bars .sel001-bar { background: #b3121b; }
+body.project-sel001 .sel001-county-bars .is-high .sel001-bar { background: #1763a5; }
+
+body.project-sel001 .sel001-bar-list strong {
+  color: var(--sel-text);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+body.project-sel001 .sel001-chart-axis {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px calc(var(--chart-value-width) + 10px) 0 calc(var(--chart-label-width) + 10px);
+  padding-top: 8px;
+  border-top: 1px solid var(--sel-border);
+  color: var(--sel-muted);
+  font-size: .62rem;
+  font-variant-numeric: tabular-nums;
+}
+
+body.project-sel001 .sel001-county-axis {
+  position: relative;
+  display: block;
+  height: 1.25em;
+}
+
+body.project-sel001 .sel001-county-axis span {
+  position: absolute;
+  left: var(--tick-position);
+  transform: translateX(-50%);
+}
+
+body.project-sel001 .sel001-county-axis span:first-child {
+  transform: none;
+}
+
+body.project-sel001 .sel001-county-axis span:nth-child(1) { --tick-position: 0%; }
+body.project-sel001 .sel001-county-axis span:nth-child(2) { --tick-position: 15.625%; }
+body.project-sel001 .sel001-county-axis span:nth-child(3) { --tick-position: 31.25%; }
+body.project-sel001 .sel001-county-axis span:nth-child(4) { --tick-position: 46.875%; }
+body.project-sel001 .sel001-county-axis span:nth-child(5) { --tick-position: 62.5%; }
+body.project-sel001 .sel001-county-axis span:nth-child(6) { --tick-position: 78.125%; }
+body.project-sel001 .sel001-county-axis span:nth-child(7) { --tick-position: 93.75%; }
+body.project-sel001 .sel001-county-axis span:nth-child(8) { --tick-position: 100%; }
+
+body.project-sel001 .sel001-chart figcaption {
+  margin-top: 16px;
+  color: var(--sel-body);
+  font-size: .7rem;
+  line-height: 1.55;
+}
+
+body.project-sel001 .sel001-using-results {
+  margin-top: 26px;
+  padding: 22px 24px;
+  border: 1px solid var(--sel-border);
+  background: var(--sel001-card);
+}
+
+body.project-sel001 .sel001-using-results ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  margin: 14px 0 0;
+  padding-left: 20px;
+  color: var(--sel-body);
+  font-size: .76rem;
+  line-height: 1.6;
+}
+
 body.project-sel001 .sel001-contribution-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -654,6 +820,18 @@ body.project-sel001 :is(a, button, summary):focus-visible {
     flex-direction: column;
   }
 
+  body.project-sel001 .sel001-chart {
+    --chart-label-width: 31%;
+  }
+
+  body.project-sel001 .sel001-county-bars {
+    gap: 9px;
+  }
+
+  body.project-sel001 .sel001-bar-track {
+    height: 20px;
+  }
+
   body.project-sel001 .sel001-map-panel .interactive-map-frame {
     height: 68vh;
     min-height: 30rem;
@@ -685,6 +863,40 @@ body.project-sel001 :is(a, button, summary):focus-visible {
   body.project-sel001 .sel001-metric-grid,
   body.project-sel001 .sel001-findings-grid,
   body.project-sel001 .sel001-limitations-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body.project-sel001 .sel001-chart {
+    --chart-label-width: 38%;
+    --chart-value-width: 35px;
+    padding: 15px 11px;
+  }
+
+  body.project-sel001 .sel001-bar-list {
+    gap: 10px;
+  }
+
+  body.project-sel001 .sel001-bar-list li {
+    gap: 6px;
+  }
+
+  body.project-sel001 .sel001-bar-label {
+    font-size: .62rem;
+  }
+
+  body.project-sel001 .sel001-bar-track {
+    height: 17px;
+  }
+
+  body.project-sel001 .sel001-bar-list strong {
+    font-size: .66rem;
+  }
+
+  body.project-sel001 .sel001-chart-axis {
+    font-size: .55rem;
+  }
+
+  body.project-sel001 .sel001-using-results ul {
     grid-template-columns: 1fr;
   }
 

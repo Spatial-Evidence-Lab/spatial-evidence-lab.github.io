@@ -89,7 +89,7 @@
             </div>
           </div>
           <figure class="publication-hero-media sel001-hero-map">
-            <img alt="Ireland Quality of Life Index project visual" decoding="async" fetchpriority="high" src="/assets/projects/SEL-001.jpg">
+            <img alt="Small-Area Quality of Life Index choropleth map for Ireland, with map legend, north arrow and scale bar." decoding="async" fetchpriority="high" src="/assets/projects/SEL-001-hero.png">
           </figure>
         </div>
 
@@ -274,20 +274,85 @@
         <div class="publication-section-head sel001-section-head">
           <div>
             <p class="publication-number">06 &middot; FINDINGS</p>
-            <h2 id="findings-title">What the model describes.</h2>
+            <h2 id="findings-title">What the index shows.</h2>
           </div>
           <p class="publication-intro">These summary observations describe the frozen release and should be read alongside the component indicators, model assumptions and geographic scale.</p>
         </div>
 
-        <div class="sel001-findings-grid">
-          <article><span>01 &middot; OVERALL DISTRIBUTION</span><h3>Scores centre in the middle of the scale.</h3><p>Across 18,914 complete-case Small Areas, the reported mean is 55.247 and median is 56.162 on a 0&ndash;100 scale.</p></article>
-          <article><span>02 &middot; SETTLEMENT CONTEXT</span><h3>Grouped means differ by settlement class.</h3><p>CTRL-01 reports mean scores of 62.5 for cities, 61.0 for satellite urban towns, 56.4 for independent towns, 49.7 for high rural, 46.5 for moderate rural and 43.4 for highly rural areas.</p></article>
-          <article><span>03 &middot; DOMAIN CONTRASTS</span><h3>Composite scores can mask trade-offs.</h3><p>Housing scores show a different settlement pattern from several access-related domains. Health has the largest model weight at 21.05%; weights are not estimates of causal importance.</p></article>
-          <article><span>04 &middot; COVERAGE</span><h3>Five areas lack a full composite.</h3><p>Complete-case scoring covers 18,914 of 18,919 Small Areas. Partial domain scores are available for all areas, with missingness retained as a limitation rather than hidden by reweighting.</p></article>
+        <div class="sel001-findings-lead">
+          <h3>Cities score highest, remote rural areas lowest</h3>
+          <p>Mean scores fall steadily from 62.5 in cities to 43.4 in highly rural or remote areas. Settlement class accounts for about 65% of the variation between Small Areas.</p>
         </div>
 
+        <figure aria-labelledby="settlement-chart-title" class="sel001-chart">
+          <h4 id="settlement-chart-title">Mean Quality of Life by settlement class</h4>
+          <div class="sel001-chart-plot">
+            <ol class="sel001-bar-list sel001-settlement-bars">
+              <li><span class="sel001-bar-label">Cities</span><span class="sel001-bar-track"><span class="sel001-bar sel001-bar-urban" style="--bar-width:83.33%"></span></span><strong>62.5</strong></li>
+              <li><span class="sel001-bar-label">Satellite urban towns</span><span class="sel001-bar-track"><span class="sel001-bar sel001-bar-urban" style="--bar-width:81.33%"></span></span><strong>61.0</strong></li>
+              <li><span class="sel001-bar-label">Independent urban towns</span><span class="sel001-bar-track"><span class="sel001-bar sel001-bar-urban-light" style="--bar-width:75.2%"></span></span><strong>56.4</strong></li>
+              <li><span class="sel001-bar-label">Rural with high urban influence</span><span class="sel001-bar-track"><span class="sel001-bar sel001-bar-rural-light" style="--bar-width:66.27%"></span></span><strong>49.7</strong></li>
+              <li><span class="sel001-bar-label">Rural with moderate urban influence</span><span class="sel001-bar-track"><span class="sel001-bar sel001-bar-rural" style="--bar-width:62%"></span></span><strong>46.5</strong></li>
+              <li><span class="sel001-bar-label">Highly rural or remote</span><span class="sel001-bar-track"><span class="sel001-bar sel001-bar-rural-dark" style="--bar-width:57.87%"></span></span><strong>43.4</strong></li>
+            </ol>
+            <div aria-hidden="true" class="sel001-chart-axis sel001-settlement-axis">
+              <span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>75</span>
+            </div>
+          </div>
+          <figcaption>Mean score by settlement class. The dashed line marks the national mean (55.25).</figcaption>
+        </figure>
+
+        <div class="sel001-findings-lead">
+          <h3>About 20 points separate the highest and lowest areas</h3>
+          <p>D&uacute;n Laoghaire&ndash;Rathdown averages 66.1 and Donegal 45.7, a 20.4-point gap. Much variation also remains within each area.</p>
+        </div>
+
+        <figure aria-labelledby="county-chart-title" class="sel001-chart">
+          <h4 id="county-chart-title">County mean QoLI &mdash; eight lowest and eight highest</h4>
+          <div class="sel001-chart-plot sel001-county-plot">
+            <ol class="sel001-bar-list sel001-county-bars">
+              <li class="is-high"><span class="sel001-bar-label">D&uacute;n Laoghaire&ndash;Rathdown</span><span class="sel001-bar-track"><span class="sel001-bar" style="--bar-start:0%;--bar-width:81.56%"></span></span><strong>66.1</strong></li>
+              <li class="is-high"><span class="sel001-bar-label">Galway City</span><span class="sel001-bar-track"><span class="sel001-bar" style="--bar-start:0%;--bar-width:75.63%"></span></span><strong>64.2</strong></li>
+              <li class="is-high"><span class="sel001-bar-label">South Dublin</span><span class="sel001-bar-track"><span class="sel001-bar" style="--bar-start:0%;--bar-width:73.13%"></span></span><strong>63.4</strong></li>
+              <li class="is-high"><span class="sel001-bar-label">Cork City</span><span class="sel001-bar-track"><span class="sel001-bar" style="--bar-start:0%;--bar-width:71.56%"></span></span><strong>62.9</strong></li>
+              <li class="is-high"><span class="sel001-bar-label">Fingal</span><span class="sel001-bar-track"><span class="sel001-bar" style="--bar-start:0%;--bar-width:70.63%"></span></span><strong>62.6</strong></li>
+              <li class="is-high"><span class="sel001-bar-label">Dublin City</span><span class="sel001-bar-track"><span class="sel001-bar" style="--bar-start:0%;--bar-width:65%"></span></span><strong>60.8</strong></li>
+              <li class="is-high"><span class="sel001-bar-label">Waterford City</span><span class="sel001-bar-track"><span class="sel001-bar" style="--bar-start:0%;--bar-width:61.88%"></span></span><strong>59.8</strong></li>
+              <li class="is-high"><span class="sel001-bar-label">Kildare</span><span class="sel001-bar-track"><span class="sel001-bar" style="--bar-start:0%;--bar-width:58.13%"></span></span><strong>58.6</strong></li>
+              <li><span class="sel001-bar-label">Wexford</span><span class="sel001-bar-track"><span class="sel001-bar" style="--bar-start:0%;--bar-width:29.69%"></span></span><strong>49.5</strong></li>
+              <li><span class="sel001-bar-label">Kerry</span><span class="sel001-bar-track"><span class="sel001-bar" style="--bar-start:0%;--bar-width:26.88%"></span></span><strong>48.6</strong></li>
+              <li><span class="sel001-bar-label">Galway</span><span class="sel001-bar-track"><span class="sel001-bar" style="--bar-start:0%;--bar-width:25.94%"></span></span><strong>48.3</strong></li>
+              <li><span class="sel001-bar-label">Leitrim</span><span class="sel001-bar-track"><span class="sel001-bar" style="--bar-start:0%;--bar-width:24.69%"></span></span><strong>47.9</strong></li>
+              <li><span class="sel001-bar-label">Longford</span><span class="sel001-bar-track"><span class="sel001-bar" style="--bar-start:0%;--bar-width:23.13%"></span></span><strong>47.4</strong></li>
+              <li><span class="sel001-bar-label">Roscommon</span><span class="sel001-bar-track"><span class="sel001-bar" style="--bar-start:0%;--bar-width:23.13%"></span></span><strong>47.4</strong></li>
+              <li><span class="sel001-bar-label">Mayo</span><span class="sel001-bar-track"><span class="sel001-bar" style="--bar-start:0%;--bar-width:20.31%"></span></span><strong>46.5</strong></li>
+              <li><span class="sel001-bar-label">Donegal</span><span class="sel001-bar-track"><span class="sel001-bar" style="--bar-start:0%;--bar-width:17.81%"></span></span><strong>45.7</strong></li>
+            </ol>
+            <div aria-hidden="true" class="sel001-chart-axis sel001-county-axis">
+              <span>40</span><span>45</span><span>50</span><span>55</span><span>60</span><span>65</span><span>70</span><span>72</span>
+            </div>
+          </div>
+          <figcaption>Eight highest and eight lowest county and city means. The dashed line is the national mean. The axis starts at 40, so bar lengths exaggerate the differences.</figcaption>
+        </figure>
+
+        <div class="sel001-findings-grid">
+          <article><span>HOUSING</span><h3>Housing runs the other way.</h3><p>Six domains favour urban areas, but housing and affordability favour rural areas. Read the housing domain alongside the overall score. Its nominal weight is 18.45%, but its net effective weight is &minus;6.94%, because affordability tends to be lower where access and services score higher. Removing the domain leaves the ranking largely unchanged (Spearman &rho; = 0.973).</p></article>
+          <article><span>GEOGRAPHY</span><h3>The east&ndash;west gap mostly reflects settlement.</h3><p>Scores rise about 5.7 points per 100 km from west to east, or about 0.6 points when comparing areas within the same settlement class.</p></article>
+          <article><span>CLUSTERS</span><h3>Similar areas sit together.</h3><p>Clustering is strong (Moran&rsquo;s I about 0.83), with high scores around major cities and low scores in western and north-western rural areas and some inner-urban pockets.</p></article>
+          <article><span>DEPRIVATION</span><h3>The index adds to deprivation measures.</h3><p>Its rank correlation with the Pobal HP Deprivation Index is about 0.49, so one does not replace the other.</p></article>
+        </div>
+
+        <div class="sel001-using-results">
+          <h3>Using these results</h3>
+          <ul>
+            <li>Compare an area with others in the same settlement class.</li>
+            <li>Look at the seven domain scores as well as the overall score.</li>
+            <li>Use the index together with deprivation data and local knowledge.</li>
+            <li>Treat service-access flags as a screening tool; they do not show that a service is absent.</li>
+          </ul>
+        </div>
         <div class="sel001-muted-note"><strong>Spatial statistics.</strong> CTRL-01 notes that LISA significance tables for some atlas outputs are absent. Cluster-significance counts are therefore not reported here.</div>
-        <div class="sel001-muted-note"><strong>Sensitivity scope.</strong> The partial distance-decay test covers 13 single-distance indicators, not all accessibility measures, network travel times or settlement-class and county results. See SENS-05 and PAP-01 below for the scenarios and their limitations.</div>
+        <div class="sel001-muted-note"><strong>Sensitivity scope.</strong> The partial distance-decay test covers 13 single-distance indicators, not all accessibility measures, network travel times or settlement-class and county results. National rank order stayed stable (&rho; &ge; 0.990) when the distance-decay setting was halved or doubled, but mean scores shifted by &minus;4.8 to +4.7 points. See SENS-05 and PAP-01 below for the scenarios and their limitations.</div>
       </section>
 
       <section aria-labelledby="contribution-title" class="publication-section sel001-section sel001-section-dark" id="contribution">
