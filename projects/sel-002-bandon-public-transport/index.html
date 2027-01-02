@@ -106,7 +106,7 @@
           <figure class="publication-hero-media sel002-hero-map">
             <picture>
               <source srcset="/assets/maps/sel-002-bandon/page/SEL002_Map06_pic.webp" type="image/webp">
-              <img alt="Map 01.06: final accessibility and population vulnerability screening across Bandon." decoding="async" height="900" loading="eager" src="/assets/maps/sel-002-bandon/full/SEL002_Map06_InterventionPriority.png" width="1600">
+              <img alt="Bandon map showing accessibility-vulnerability screening categories, bus stops and roads." decoding="async" height="900" loading="eager" src="/assets/maps/sel-002-bandon/full/SEL002_Map06_InterventionPriority.png" width="1600">
             </picture>
           </figure>
         </div>
@@ -366,7 +366,7 @@
           </aside>
 
           <article class="sel002-atlas-stage">
-            <div class="sel002-atlas-image-wrap"><img alt="Map 01.00: Network Baseline." decoding="async" id="atlas-image" src="/assets/maps/sel-002-bandon/page/SEL002_Map00_NetworkBaseline.webp"></div>
+            <div class="sel002-atlas-image-wrap"><img alt="Bandon study area map showing the road network and principal bus stops." decoding="async" id="atlas-image" src="/assets/maps/sel-002-bandon/page/SEL002_Map00_NetworkBaseline.webp"></div>
             <div class="sel002-atlas-caption">
               <div><p class="sel002-atlas-label" id="atlas-id">01.00 &middot; BASE CONTEXT</p><h3 id="atlas-title">Base Context &amp; Transit Infrastructure</h3><p id="atlas-description">Bandon Built-Up Areas (BUA) and Network Baseline</p></div>
               <div class="sel002-atlas-actions"><a class="sel-button sel-button-download" download="" href="/assets/maps/sel-002-bandon/full/SEL002_Map00_NetworkBaseline.png" id="atlas-download">Download PNG &darr;</a><button class="sel-button sel-button-dark" id="atlas-open" type="button">Open full map &nearr;</button></div>
@@ -495,7 +495,7 @@
         <button aria-label="Close full map" class="sel002-map-modal-close" data-map-modal-close type="button">×</button>
       </header>
       <div class="sel002-map-modal-image-wrap">
-        <img alt="" id="sel002-map-modal-image" src="/assets/maps/sel-002-bandon/full/SEL002_Map00_NetworkBaseline.png">
+        <img alt="Bandon study area map showing the road network and principal bus stops." id="sel002-map-modal-image" src="/assets/maps/sel-002-bandon/full/SEL002_Map00_NetworkBaseline.png">
       </div>
       <div class="sel002-map-modal-footer">
         <button class="sel-button sel-button-dark" id="sel002-map-modal-prev" type="button">← Previous</button>
@@ -528,13 +528,13 @@
   <script>
     (() => {
       const maps = [
-        { id: '01.00', label: 'BASE CONTEXT', title: 'Base Context & Transit Infrastructure', description: 'Bandon Built-Up Areas (BUA) and Network Baseline', page: '/assets/maps/sel-002-bandon/page/SEL002_Map00_NetworkBaseline.webp', full: '/assets/maps/sel-002-bandon/full/SEL002_Map00_NetworkBaseline.png' },
-        { id: '01.01', label: 'WALKING ACCESS', title: 'Physical Pedestrian Catchments', description: 'Network-Based Isochronal Walkability Analysis', page: '/assets/maps/sel-002-bandon/page/SEL002_Map01_ServiceFrequency.webp', full: '/assets/maps/sel-002-bandon/full/SEL002_Map01_ServiceFrequency.png' },
-        { id: '01.02', label: 'PEDESTRIAN NETWORK', title: 'Pedestrian Network Context', description: 'Footpath Coverage and Pedestrian Crossing Networks', page: '/assets/maps/sel-002-bandon/page/SEL002_Map02_WalkingAccessibility.webp', full: '/assets/maps/sel-002-bandon/full/SEL002_Map02_WalkingAccessibility.png' },
-        { id: '01.03', label: 'SERVICE', title: 'Headway & Operational Frequency', description: 'Peak-Period Transit Service Quality', page: '/assets/maps/sel-002-bandon/page/SEL002_Map03_Vulnerability.webp', full: '/assets/maps/sel-002-bandon/full/SEL002_Map03_Vulnerability.png' },
-        { id: '01.04', label: 'VULNERABILITY', title: 'Demographic Vulnerability & Demand', description: 'Spatial Distribution of Relative Population Vulnerability', page: '/assets/maps/sel-002-bandon/page/SEL002_Map04_AccessDeficit.webp', full: '/assets/maps/sel-002-bandon/full/SEL002_Map04_AccessDeficit.png' },
-        { id: '01.05', label: 'COMPOSITE ACCESSIBILITY', title: 'Composite Accessibility Index (CAI)', description: 'Combined Pedestrian Accessibility and Scheduled Service Availability', page: '/assets/maps/sel-002-bandon/page/SEL002_Map05_CompositeAccessibility.webp', full: '/assets/maps/sel-002-bandon/full/SEL002_Map05_CompositeAccessibility.png' },
-        { id: '01.06', label: 'FINAL SCREENING', title: 'Targeted Intervention Framework', description: 'Spatial Screening Priorities for Further Investigation', page: '/assets/maps/sel-002-bandon/page/SEL002_Map06_InterventionPriority.webp', full: '/assets/maps/sel-002-bandon/full/SEL002_Map06_InterventionPriority.png' }
+        { id: '01.00', label: 'BASE CONTEXT', title: 'Base Context & Transit Infrastructure', description: 'Bandon Built-Up Areas (BUA) and Network Baseline', alt: 'Bandon study area map showing the road network and principal bus stops.', page: '/assets/maps/sel-002-bandon/page/SEL002_Map00_NetworkBaseline.webp', full: '/assets/maps/sel-002-bandon/full/SEL002_Map00_NetworkBaseline.png' },
+        { id: '01.01', label: 'WALKING ACCESS', title: 'Physical Pedestrian Catchments', description: 'Network-Based Isochronal Walkability Analysis', alt: 'Walking-time catchments to principal bus stops in Bandon.', page: '/assets/maps/sel-002-bandon/page/SEL002_Map01_ServiceFrequency.webp', full: '/assets/maps/sel-002-bandon/full/SEL002_Map01_ServiceFrequency.png' },
+        { id: '01.02', label: 'PEDESTRIAN NETWORK', title: 'Pedestrian Network Context', description: 'Footpath Coverage and Pedestrian Crossing Networks', alt: 'Map of pedestrian accessibility levels and bus stops in Bandon.', page: '/assets/maps/sel-002-bandon/page/SEL002_Map02_WalkingAccessibility.webp', full: '/assets/maps/sel-002-bandon/full/SEL002_Map02_WalkingAccessibility.png' },
+        { id: '01.03', label: 'SERVICE', title: 'Headway & Operational Frequency', description: 'Peak-Period Transit Service Quality', alt: 'Map of scheduled peak-period public transport service availability across Bandon.', page: '/assets/maps/sel-002-bandon/page/SEL002_Map03_Vulnerability.webp', full: '/assets/maps/sel-002-bandon/full/SEL002_Map03_Vulnerability.png' },
+        { id: '01.04', label: 'VULNERABILITY', title: 'Demographic Vulnerability & Demand', description: 'Spatial Distribution of Relative Population Vulnerability', alt: 'Map of relative population vulnerability and bus stops across Bandon.', page: '/assets/maps/sel-002-bandon/page/SEL002_Map04_AccessDeficit.webp', full: '/assets/maps/sel-002-bandon/full/SEL002_Map04_AccessDeficit.png' },
+        { id: '01.05', label: 'COMPOSITE ACCESSIBILITY', title: 'Composite Accessibility Index (CAI)', description: 'Combined Pedestrian Accessibility and Scheduled Service Availability', alt: 'Map of composite public transport accessibility and bus stops across Bandon.', page: '/assets/maps/sel-002-bandon/page/SEL002_Map05_CompositeAccessibility.webp', full: '/assets/maps/sel-002-bandon/full/SEL002_Map05_CompositeAccessibility.png' },
+        { id: '01.06', label: 'FINAL SCREENING', title: 'Targeted Intervention Framework', description: 'Spatial Screening Priorities for Further Investigation', alt: 'Bandon map showing accessibility-vulnerability screening categories, bus stops and roads.', page: '/assets/maps/sel-002-bandon/page/SEL002_Map06_InterventionPriority.webp', full: '/assets/maps/sel-002-bandon/full/SEL002_Map06_InterventionPriority.png' }
       ];
 
       const root = document.querySelector('.project-sel002');
@@ -555,7 +555,7 @@
         current = Math.max(0, Math.min(maps.length - 1, Number(index)));
         const map = maps[current];
         image.src = map.page;
-        image.alt = `Map ${map.id}: ${map.title}.`;
+        image.alt = map.alt;
         id.textContent = `${map.id} · ${map.label}`;
         title.textContent = map.title;
         description.textContent = map.description;
@@ -593,7 +593,7 @@
         const map = maps[current];
         if (!modal) return;
         modalImage.src = map.full;
-        modalImage.alt = `Map ${map.id}: ${map.title}.`;
+        modalImage.alt = map.alt;
         modalId.textContent = `${map.id} · ${map.label}`;
         modalTitle.textContent = map.title;
         modalDownload.href = map.full;

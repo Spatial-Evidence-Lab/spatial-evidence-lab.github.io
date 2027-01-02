@@ -25,11 +25,11 @@ var lyr_InterventionPriority_1 = new ol.layer.Vector({
                 popuplayertitle: 'Intervention Priority',
                 interactive: false,
     title: 'Intervention Priority<br />\
-    <img src="styles/legend/InterventionPriority_1_0.png" /> Priority<br />\
-    <img src="styles/legend/InterventionPriority_1_1.png" /> High Concern<br />\
-    <img src="styles/legend/InterventionPriority_1_2.png" /> Concern<br />\
-    <img src="styles/legend/InterventionPriority_1_3.png" /> Emerging<br />\
-    <img src="styles/legend/InterventionPriority_1_4.png" /> Neutral<br />' });
+    <img src="styles/legend/InterventionPriority_1_0.png" alt="" /> Priority<br />\
+    <img src="styles/legend/InterventionPriority_1_1.png" alt="" /> High Concern<br />\
+    <img src="styles/legend/InterventionPriority_1_2.png" alt="" /> Concern<br />\
+    <img src="styles/legend/InterventionPriority_1_3.png" alt="" /> Emerging<br />\
+    <img src="styles/legend/InterventionPriority_1_4.png" alt="" /> Neutral<br />' });
 var format_BandonPublicTransportAccessibilityAnalysis_2 = new ol.format.GeoJSON();
 var features_BandonPublicTransportAccessibilityAnalysis_2 = format_BandonPublicTransportAccessibilityAnalysis_2.readFeatures(json_BandonPublicTransportAccessibilityAnalysis_2, 
             {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
@@ -43,7 +43,7 @@ var lyr_BandonPublicTransportAccessibilityAnalysis_2 = new ol.layer.Vector({
                 style: style_BandonPublicTransportAccessibilityAnalysis_2,
                 popuplayertitle: 'Bandon Public Transport Accessibility Analysis',
                 interactive: true,
-                title: '<img src="styles/legend/BandonPublicTransportAccessibilityAnalysis_2.png" /> Bandon Public Transport Accessibility Analysis'
+                title: '<img src="styles/legend/BandonPublicTransportAccessibilityAnalysis_2.png" alt="" /> Bandon Public Transport Accessibility Analysis'
             });
 var format_Study_boundary_3 = new ol.format.GeoJSON();
 var features_Study_boundary_3 = format_Study_boundary_3.readFeatures(json_Study_boundary_3, 
@@ -58,7 +58,7 @@ var lyr_Study_boundary_3 = new ol.layer.Vector({
                 style: style_Study_boundary_3,
                 popuplayertitle: 'Study_boundary',
                 interactive: false,
-                title: '<img src="styles/legend/Study_boundary_3.png" /> Study_boundary'
+                title: '<img src="styles/legend/Study_boundary_3.png" alt="" /> Study_boundary'
             });
 var format_Busstop_4 = new ol.format.GeoJSON();
 var features_Busstop_4 = format_Busstop_4.readFeatures(json_Busstop_4, 
@@ -73,7 +73,7 @@ var lyr_Busstop_4 = new ol.layer.Vector({
                 style: style_Busstop_4,
                 popuplayertitle: 'Bus stop',
                 interactive: false,
-                title: '<img src="styles/legend/Busstop_4.png" /> Bus stop'
+                title: '<img src="styles/legend/Busstop_4.png" alt="" /> Bus stop'
             });
 var group_WalkingAccessibility = new ol.layer.Group({
                                 layers: [],
